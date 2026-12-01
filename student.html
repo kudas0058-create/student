@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google" content="notranslate">
 <meta name="theme-color" content="#eaf0fb">
-<title>student</title>
+<title>ແອັບນັກຮຽນ</title>
 <style>
   *{box-sizing:border-box}
   html,body{margin:0}
@@ -39,7 +39,7 @@
   .grow{flex:1;min-width:0}
   .b{font-weight:700}.t15{font-size:15px}.t12{font-size:12px;color:#444}.t13{font-size:13px;color:#444}
   .pill{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
-  .p-ok{background:#dff3e6;color:#14532d}.p-bad{background:#fde4e1;color:#9b1c12}.p-lv{background:#e0e9fb;color:#1e3a8a}.p-wait{background:#fff4e0;color:#7a3a0a}
+  .p-ok{background:#dff3e6;color:#14532d}.p-bad{background:#fde4e1;color:#9b1c12}.p-lv{background:#e0e9fb;color:#1e3a8a}.p-wait{background:#fff4e0;color:#7a3a0a}.p-late{background:#fff3bf;color:#7a5a00}.p-cancel{background:#ece9f7;color:#4c1d95}
   .ring{width:168px;height:168px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 6px}
   .ring i{width:128px;height:128px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
   .ring b{font-size:40px;line-height:1.1}
@@ -47,9 +47,9 @@
   .sj{background:#fff;border-radius:16px;padding:10px 14px;margin-top:8px}.sj.w{background:#fff4f2;box-shadow:inset 4px 0 0 #e5584b}
   .sjh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .dots{display:flex;gap:6px;margin-top:8px}.dt{flex:1;max-width:44px;height:10px;border-radius:999px;background:#dfe5f1}
-  .dt.ok{background:#22a05a}.dt.bad{background:#e5584b}.dt.lv{background:#3b6fd8}
+  .dt.late{background:#f2c200}.dt.ok{background:#22a05a}.dt.bad{background:#e5584b}.dt.lv{background:#3b6fd8}
   .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#444;margin-top:12px}.lg i{display:inline-block;width:14px;height:8px;border-radius:99px;margin-right:4px}
-  .tri{display:flex;gap:10px;margin-top:14px}
+  .tri{display:flex;gap:8px;margin-top:14px}
   .tri div{flex:1;background:#fff;border-radius:18px;padding:12px 6px;text-align:center}
   .tri b{display:block;font-size:26px}
   .banner{border-radius:18px;padding:12px 16px;margin-bottom:14px}
@@ -66,7 +66,7 @@
   .chip.on{border-color:#2a62c9;background:#2a62c9;color:#fff;font-weight:700}
   .dbox{width:52px;flex:none;text-align:center;border-radius:14px;padding:6px 0}
   .dbox b{display:block;font-size:22px;line-height:1.1}.dbox span{font-size:12px}
-  .d-absent{background:#fde4e1;color:#9b1c12}.d-present{background:#dff3e6;color:#14532d}.d-leave{background:#e0e9fb;color:#1e3a8a}
+  .d-absent{background:#fde4e1;color:#9b1c12}.d-present{background:#dff3e6;color:#14532d}.d-leave{background:#e0e9fb;color:#1e3a8a}.d-late{background:#fff3bf;color:#7a5a00}.d-cancel{background:#ece9f7;color:#4c1d95}
   .month{font-size:14px;font-weight:700;color:#444;margin:12px 0 8px}
   .flash{background:#e3f4ea;color:#14532d;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-size:14px;font-weight:600}
   .info{background:#e6eefc;border-radius:16px;padding:10px 14px;font-size:13px;color:#1e3a8a;line-height:1.5;margin-bottom:12px}
@@ -200,7 +200,7 @@ function renderLogin(msg){
     S.code = c; S.pass = p;
     loadMe(function(msg2){ btn.disabled = false; err.textContent = msg2 || ''; });
   } },
-    h('label', { class: 'field' }, h('span', null, 'DI'), code),
+    h('label', { class: 'field' }, h('span', null, 'ID'), code),
     h('label', { class: 'field' }, h('span', null, 'ລະຫັດຜ່ານ'), pass),
     err, btn);
   app.appendChild(h('div', null,
@@ -210,8 +210,8 @@ function renderLogin(msg){
 }
 
 function loginMessage(r){
-  if (r && r.status === 'locked') return 'ໃສ່ຜິດຫຼາຍເກີນໄປ ກະລຸນາລອງໃໝ່ອີກ 10 ນາທີ';
-  return 'DI ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ';
+  if (r && r.status === 'locked') return 'ໃສ່ຜິດຫຼາຍເກີນໄປ ກະລຸນາລອງໃໝ່ອີກ 10 ປີ';
+  return 'ID ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ';
 }
 function netMessage(e){
   if (e && e.message === 'noapi') return 'ຍັງບໍ່ໄດ້ຕັ້ງລິ້ງລະບົບ (API_URL) ໃນໄຟລ໌ student.html';
@@ -219,24 +219,29 @@ function netMessage(e){
 }
 
 // ໂຫຼດຂໍ້ມູນຂອງຂ້ອຍ. onFail(msg) ໃຊ້ຕອນເຂົ້າສູ່ລະບົບ
-function loadMe(onFail){
+function loadMe(onFail, silent){
   call({ api: 'me', code: S.code, pass: S.pass }).then(function(r){
+    S.loading = false;
     if (r.status === 'ok'){
-      S.me = r;
+      S.me = r; S.offline = false;
       save('sCode', S.code); save('sPass', S.pass);
+      try { save('sMe', JSON.stringify({ code: S.code, at: Date.now(), me: r })); } catch (e) {}
       render();
     } else if (r.status === 'badlogin' || r.status === 'locked'){
-      del('sPass'); S.pass = '';
+      del('sPass'); del('sMe'); S.pass = ''; S.me = null;
       if (onFail) onFail(loginMessage(r)); else renderLogin(loginMessage(r));
     } else {
       var m = 'ເກີດຂໍ້ຜິດພາດ ກະລຸນາລອງໃໝ່';
-      if (onFail) onFail(m); else renderError(m);
+      if (silent && S.me){ S.offline = true; render(); }
+      else if (onFail) onFail(m); else renderError(m);
     }
   }).catch(function(e){
+    S.loading = false;
+    if (silent && S.me){ S.offline = true; render(); return; }   // ມີຂໍ້ມູນເກົ່າສະແດງຢູ່ ບໍ່ຕ້ອງຂຶ້ນ error
     if (onFail) onFail(netMessage(e)); else renderError(netMessage(e));
   });
 }
-function refresh(){ loadMe(); }
+function refresh(){ S.loading = true; if (S.me) render(); loadMe(null, !!S.me); }
 
 function renderError(msg){
   clearApp();
@@ -246,7 +251,7 @@ function renderError(msg){
 }
 
 function logout(){
-  del('sPass'); S.pass = ''; S.me = null; S.form = null; S.view = 'home';
+  del('sPass'); del('sMe'); S.pass = ''; S.me = null; S.form = null; S.view = 'home';
   renderLogin('');
 }
 
@@ -263,6 +268,8 @@ function render(){
 }
 
 function statusPill(st){
+  if (st === 'late') return h('div', { class: 'pill p-late' }, 'ມາຊ້າ');
+  if (st === 'cancel') return h('div', { class: 'pill p-cancel' }, 'ງົດສອນ');
   if (st === 'present') return h('div', { class: 'pill p-ok' }, 'ມາຮຽນ');
   if (st === 'leave') return h('div', { class: 'pill p-lv' }, 'ລາ');
   return h('div', { class: 'pill p-bad' }, 'ຂາດ');
@@ -275,7 +282,7 @@ function banner(st){
     cls = 'b-gray'; t1 = 'ຍັງບໍ່ມີຂໍ້ມູນການຮຽນ'; t2 = 'ເມື່ອມີການເຊັກຊື່ ສະຖິຕິຈະສະແດງຢູ່ບ່ອນນີ້';
   } else if (st.absentPct > st.maxAbsentPct){
     cls = 'b-bad'; t1 = 'ເກີນເກນການຂາດຮຽນ';
-    t2 = 'ຂາດ ' + Math.round(st.absentPct) + '% ເກີນເກນ ' + st.maxAbsentPct + '% ສາມາດປືກສາຄະນະຫ້ອງໄດ້';
+    t2 = 'ຂາດ ' + Math.round(st.absentPct) + '% ເກີນເກນ ' + st.maxAbsentPct + '% ສາມາດປືກສາ ຄະນະຫ້ອງໄດ້';
   } else if (st.canMiss <= 1){
     cls = 'b-warn'; t1 = 'ໃກ້ເຖິງເກນການຂາດຮຽນ';
     t2 = st.canMiss <= 0 ? 'ບໍ່ຄວນຂາດຕື່ມອີກ (ເກນຂາດສູງສຸດ ' + st.maxAbsentPct + '%)' : 'ຂາດໄດ້ອີກພຽງ 1 ຄາບ (ເກນຂາດສູງສຸດ ' + st.maxAbsentPct + '%)';
@@ -304,20 +311,20 @@ function monthCard(){
   var mname = p ? LAO_MONTHS[+p[2] - 1] + ' ' + p[1] : '';
   var by = {};
   m.items.slice().reverse().forEach(function(i){          // ເກົ່າ -> ໃໝ່
-    if (i.date.slice(0, 7) !== mk) return;
+    if (i.date.slice(0, 7) !== mk || i.status === 'cancel') return;
     (by[i.subject] = by[i.subject] || []).push(i.status);
   });
   var counts = sched[mk] || {}, names = (m.schedOrder || []).slice();
   Object.keys(by).forEach(function(n){ if (names.indexOf(n) < 0) names.push(n); });
-  var P = 0, A = 0, L = 0, rows = [];
+  var P = 0, A = 0, L = 0, LT = 0, rows = [];
   names.forEach(function(n){
     var st = by[n] || [], tot = Math.max(counts[n] || 0, st.length);
     if (!tot) return;
     var a = 0;
-    st.forEach(function(x){ if (x === 'present') P++; else if (x === 'absent'){ A++; a++; } else L++; });
+    st.forEach(function(x){ if (x === 'present') P++; else if (x === 'late') LT++; else if (x === 'absent'){ A++; a++; } else L++; });
     var dots = h('div', { class: 'dots' });
     for (var i = 0; i < tot; i++){
-      var c = i < st.length ? (st[i] === 'present' ? 'ok' : st[i] === 'absent' ? 'bad' : 'lv') : '';
+      var c = i < st.length ? (st[i] === 'present' ? 'ok' : st[i] === 'late' ? 'late' : st[i] === 'absent' ? 'bad' : 'lv') : '';
       dots.appendChild(h('i', { class: 'dt ' + c }));
     }
     rows.push(h('div', { class: 'sj' + (a ? ' w' : '') },
@@ -336,15 +343,16 @@ function monthCard(){
     card.appendChild(chips);
   }
   card.appendChild(h('div', { class: 'tri' },
-    h('div', null, h('b', { style: 'color:#b42318' }, A), h('span', { class: 't13' }, 'ຂາດ (ຄັ້ງ)')),
-    h('div', null, h('b', { style: 'color:#15803d' }, P), h('span', { class: 't13' }, 'ມາຮຽນ (ຄັ້ງ)')),
-    h('div', null, h('b', { style: 'color:#1e3a8a' }, L), h('span', { class: 't13' }, 'ລາ (ຄັ້ງ)'))));
+    h('div', null, h('b', { style: 'color:#b42318' }, A), h('span', { class: 't13' }, 'ຂາດ')),
+    h('div', null, h('b', { style: 'color:#15803d' }, P), h('span', { class: 't13' }, 'ມາຮຽນ')),
+    h('div', null, h('b', { style: 'color:#a16207' }, LT), h('span', { class: 't13' }, 'ມາຊ້າ')),
+    h('div', null, h('b', { style: 'color:#1e3a8a' }, L), h('span', { class: 't13' }, 'ລາ'))));
   if (!rows.length) card.appendChild(h('div', { class: 'empty' }, 'ຍັງບໍ່ມີຂໍ້ມູນເດືອນນີ້'));
   else rows.forEach(function(r){ card.appendChild(r); });
   card.appendChild(h('div', { class: 'lg' },
     h('span', null, h('i', { style: 'background:#22a05a' }), 'ມາ'), h('span', null, h('i', { style: 'background:#e5584b' }), 'ຂາດ'),
-    h('span', null, h('i', { style: 'background:#3b6fd8' }), 'ລາ'), h('span', null, h('i', { style: 'background:#dfe5f1' }), 'ຍັງບໍ່ຮອດຊົ່ວໂມງຮຽນ')));
-  card.appendChild(h('div', { class: 'muted', style: 'font-size:12px;margin-top:8px' }, 'ຂໍ້ມູນຂ້າງເຖີງນີ້ແມ່ນອີ້ງຕາມຕາຕະລາງຮຽນ · ຊົ່ວໂມງທີ່ຂໍລາໄດ້ຮັບການອະນຸມັດ ບໍ່ນັບເປັນການຂາດ'));
+    h('span', null, h('i', { style: 'background:#f2c200' }), 'ມາຊ້າ'), h('span', null, h('i', { style: 'background:#3b6fd8' }), 'ລາ'), h('span', null, h('i', { style: 'background:#dfe5f1' }), 'ຍັງບໍ່ເຖິງ')));
+  card.appendChild(h('div', { class: 'muted', style: 'font-size:12px;margin-top:8px' }, 'ເລກ ຂາດ/ທັງເດືອນ ນັບຕາມຕາຕະລາງຮຽນ · ຄາບທີ່ລາອະນຸມັດ ແລະ ຄາບທີ່ອາຈານງົດສອນ ບໍ່ນັບເປັນການຂາດ'));
   return card;
 }
 
@@ -354,13 +362,15 @@ function viewHome(){
   root.appendChild(h('div', { class: 'top' },
     h('div', null, h('div', { class: 'muted t15' }, 'ສະບາຍດີ'), h('div', { class: 'name' }, m.name), h('div', { class: 'muted sm' }, 'ລະຫັດ ' + m.code)),
     h('button', { class: 'icon', type: 'button', 'aria-label': 'ໂຫຼດຂໍ້ມູນໃໝ່', onclick: refresh }, ico('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>', 22))));
+  if (S.loading) root.appendChild(h('div', { class: 'muted sm', style: 'margin:6px 0' }, 'ກຳລັງອັບເດດຂໍ້ມູນ...'));
+  else if (S.offline) root.appendChild(h('div', { class: 'info' }, 'ເຊື່ອມຕໍ່ບໍ່ໄດ້ — ກຳລັງສະແດງຂໍ້ມູນທີ່ບັນທຶກໄວ້ ກົດໂຫຼດໃໝ່ເພື່ອອັບເດດ'));
   root.appendChild(monthCard());
   root.appendChild(banner(st));
 
   var pend = m.leaves.filter(function(l){ return l.status === 'pending'; }).length;
   if (pend) root.appendChild(h('div', { class: 'info' }, 'ເຈົ້າມີຄຳຂໍລາທີ່ລໍຖ້າການພິຈາລະນາ ' + pend + ' ລາຍການ'));
 
-  root.appendChild(h('div', { class: 'sec' }, h('div', { class: 'b', style: 'font-size:17px' }, 'ຊົ່ວໂມງຫຼ້າສຸດ'), h('button', { class: 'link', type: 'button', onclick: function(){ S.hist = 'all'; go('history'); } }, 'ເບິ່ງທັງໝົດ')));
+  root.appendChild(h('div', { class: 'sec' }, h('div', { class: 'b', style: 'font-size:17px' }, 'ຄາບຫຼ້າສຸດ'), h('button', { class: 'link', type: 'button', onclick: function(){ S.hist = 'all'; go('history'); } }, 'ເບິ່ງທັງໝົດ')));
   var recent = m.items.slice(0, 3);
   if (!recent.length) root.appendChild(h('div', { class: 'empty' }, 'ຍັງບໍ່ມີຂໍ້ມູນ'));
   else root.appendChild(h('div', { class: 'stack' }, recent.map(itemRow)));
@@ -384,10 +394,10 @@ function viewSubjects(){
   else {
     var by = {}, order = [];
     m.items.forEach(function(i){
-      if (i.date.slice(0, 7) !== S.subMonth) return;
+      if (i.date.slice(0, 7) !== S.subMonth || i.status === 'cancel') return;
       var x = by[i.subject];
       if (!x){ x = by[i.subject] = { name: i.subject, present: 0, absent: 0, leave: 0 }; order.push(x); }
-      if (i.status === 'present') x.present++; else if (i.status === 'absent') x.absent++; else if (i.status === 'leave') x.leave++;
+      if (i.status === 'present' || i.status === 'late') x.present++; else if (i.status === 'absent') x.absent++; else if (i.status === 'leave') x.leave++;
     });
     subjects = order.map(function(x){
       var t = x.present + x.absent;
@@ -520,8 +530,8 @@ function viewForm(){
       box.innerHTML = '';
       if (r.status === 'badrange'){ box.appendChild(h('div', { class: 't13' }, 'ຊ່ວງວັນທີບໍ່ຖືກຕ້ອງ (ບໍ່ເກີນ 30 ວັນ ແລະ ຍ້ອນຫຼັງໄດ້ບໍ່ເກີນ 30 ວັນ)')); return; }
       if (r.status !== 'ok'){ box.appendChild(h('div', { class: 't13' }, 'ໂຫຼດບໍ່ສຳເລັດ')); return; }
-      box.appendChild(h('div', { class: 'b t15', style: 'margin-bottom:8px' }, 'ວີຊາທີ່ກະທົບ (' + r.classes.length + ')'));
-      if (!r.classes.length){ box.appendChild(h('div', { class: 't13' }, 'ບໍ່ມີຄາບຮຽນໃນຊ່ວງມື້ນີ້')); return; }
+      box.appendChild(h('div', { class: 'b t15', style: 'margin-bottom:8px' }, 'ຄາບຮຽນທີ່ກະທົບ (' + r.classes.length + ')'));
+      if (!r.classes.length){ box.appendChild(h('div', { class: 't13' }, 'ບໍ່ມີຄາບຮຽນໃນຊ່ວງວັນທີນີ້')); return; }
       var shown = r.classes.slice(0, 14), lastD = '';
       shown.forEach(function(c){
         if (c.date !== lastD){
@@ -549,7 +559,7 @@ function viewForm(){
   inTo.onchange = function(){ f.to = inTo.value; loadPreview(); };
   root.appendChild(h('div', { style: 'display:flex;gap:10px' },
     h('label', { class: 'field', style: 'flex:1;min-width:0' }, h('span', null, 'ເລີ່ມວັນທີ'), inFrom),
-    h('label', { class: 'field', style: 'flex:1;min-width:0' }, h('span', null, 'ຮອດວັນທີ'), inTo)));
+    h('label', { class: 'field', style: 'flex:1;min-width:0' }, h('span', null, 'ເຖິງວັນທີ'), inTo)));
   root.appendChild(box);
 
   // ເຫດຜົນ
@@ -577,7 +587,7 @@ function viewForm(){
         noreason: 'ກະລຸນາໃສ່ເຫດຜົນ',
         overlap: 'ເຈົ້າມີຄຳຂໍລາທີ່ທັບຊ້ອນກັບວັນທີນີ້ແລ້ວ',
         toomany: 'ມີຄຳຂໍທີ່ລໍຖ້າຫຼາຍເກີນໄປ ກະລຸນາລໍຖ້າການພິຈາລະນາກ່ອນ',
-        busy: 'ກະລຸນາລອງໃໝ່',
+        busy: 'ລະບົບຍຸ່ງ ກະລຸນາລອງໃໝ່',
         badlogin: 'ຕ້ອງເຂົ້າສູ່ລະບົບໃໝ່',
         locked: 'ໃສ່ຜິດຫຼາຍເກີນໄປ ກະລຸນາລອງໃໝ່ພາຍຫຼັງ'
       };
@@ -598,12 +608,18 @@ function viewForm(){
 (function boot(){
   S.code = load('sCode'); S.pass = load('sPass');
   if (S.code && S.pass){
-    app.appendChild(h('div', { class: 'empty' }, 'ກຳລັງໂຫຼດ...'));
-    loadMe();
+    var cached = null;
+    try { var c = JSON.parse(load('sMe') || 'null'); if (c && c.code === S.code && c.me) cached = c.me; } catch (e) {}
+    if (cached){           // ສະແດງຂໍ້ມູນຄັ້ງກ່ອນທັນທີ ແລ້ວອັບເດດຢູ່ພື້ນຫຼັງ
+      S.me = cached; S.loading = true; render(); loadMe(null, true);
+    } else {
+      app.appendChild(h('div', { class: 'empty' }, 'ກຳລັງໂຫຼດ...'));
+      loadMe();
+    }
   } else {
     renderLogin('');
   }
 })();
 </script>
 </body>
-</html>
+</html>t
