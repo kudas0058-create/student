@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google" content="notranslate">
 <meta name="theme-color" content="#eaf0fb">
-<title>ແອັບນັກຮຽນ</title>
+<title>ແອັບນັກສືກສາ</title>
 <style>
   *{box-sizing:border-box}
   html,body{margin:0}
@@ -107,12 +107,12 @@ var LAO_DAYS = ['ອາທິດ','ຈັນ','ອັງຄານ','ພຸດ','
 var TYPES = [
   { id: 'sick', label: 'ລາປ່ວຍ' },
   { id: 'family', label: 'ວຽກຄອບຄົວ' },
-  { id: 'school', label: 'ກິດຈະກຳໂຮງຮຽນ' },
+  { id: 'school', label: 'ກິດຈະກຳໃນ ມຊ' },
   { id: 'other', label: 'ອື່ນໆ' }
 ];
 var NAV = [
   { id: 'home', label: 'ພາບລວມ', icon: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>' },
-  { id: 'subjects', label: 'ວິຊາ', icon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>' },
+  { id: 'fund', label: 'ເງິນຄັງ', icon: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 14.5h2"/>' },
   { id: 'table', label: 'ຕາຕະລາງ', icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/>' },
   { id: 'history', label: 'ປະຫວັດ', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
   { id: 'leave', label: 'ຂໍລາ', icon: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>' }
@@ -163,6 +163,7 @@ function fmtDate(s, withDay){
 }
 function ymdOf(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
 function todayYMD(){ return ymdOf(new Date()); }
+function money(n){ return Math.round(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' ₭'; }
 function pctText(p){ return (p === null || p === undefined) ? '—' : Math.round(p) + '%'; }
 
 // ---------- ເອີ້ນ API ----------
@@ -214,7 +215,7 @@ function renderLogin(msg){
     h('label', { class: 'field' }, h('span', null, 'ລະຫັດຜ່ານ'), pass),
     err, btn);
   app.appendChild(h('div', null,
-    h('h1', { class: 'ttl' }, 'ແອັບນັກຮຽນ'),
+    h('h1', { class: 'ttl' }, 'ແອັບນັກສືກສາ'),
     h('div', { class: 'glass' }, form),
     h('div', { class: 'note' }, 'ເບິ່ງການມາຮຽນ ແລະ ຂໍລາໄດ້ທີ່ນີ້', h('br'), 'ຖ້າລືມລະຫັດຜ່ານ ໃຫ້ຖາມຄະນະຫ້ອງ')));
 }
@@ -270,7 +271,7 @@ function render(){
   if (!S.me) return;
   renderNav();
   clearApp();
-  if (S.view === 'subjects') app.appendChild(viewSubjects());
+  if (S.view === 'fund') app.appendChild(viewFund());
   else if (S.view === 'history') app.appendChild(viewHistory());
   else if (S.view === 'table') app.appendChild(viewTable());
   else if (S.view === 'leave') app.appendChild(viewLeave());
@@ -280,7 +281,7 @@ function render(){
 
 function statusPill(st){
   if (st === 'late') return h('div', { class: 'pill p-late' }, 'ມາຊ້າ');
-  if (st === 'cancel') return h('div', { class: 'pill p-cancel' }, 'ອາຈານບໍ່ຂື້ນສອນ');
+  if (st === 'cancel') return h('div', { class: 'pill p-cancel' }, 'ງົດສອນ');
   if (st === 'present') return h('div', { class: 'pill p-ok' }, 'ມາຮຽນ');
   if (st === 'leave') return h('div', { class: 'pill p-lv' }, 'ລາ');
   return h('div', { class: 'pill p-bad' }, 'ຂາດ');
@@ -294,7 +295,7 @@ function banner(st){
   } else if (st.absentPct > st.maxAbsentPct){
     cls = 'b-bad'; t1 = 'ເກີນເກນການຂາດຮຽນ';
     t2 = 'ຂາດ ' + Math.round(st.absentPct) + '% ເກີນເກນ ' + st.maxAbsentPct + '% ກະລຸນາຕິດຕໍ່ອາຈານ';
-  } else if (st.canMiss <= 1){
+  } else if (st.canMiss <= 2){
     cls = 'b-warn'; t1 = 'ໃກ້ເຖິງເກນການຂາດຮຽນ';
     t2 = st.canMiss <= 0 ? 'ບໍ່ຄວນຂາດຕື່ມອີກ (ເກນຂາດສູງສຸດ ' + st.maxAbsentPct + '%)' : 'ຂາດໄດ້ອີກພຽງ 1 ຄາບ (ເກນຂາດສູງສຸດ ' + st.maxAbsentPct + '%)';
   } else {
@@ -373,7 +374,7 @@ function todayCard(){
   var ymd = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
   if (!t || t.date !== ymd || !t.periods || !t.periods.length) return null;       // ຂໍ້ມູນເກົ່າຂອງມື້ອື່ນ ບໍ່ສະແດງ
   var label = { present: ['ສະແກນແລ້ວ ✓', 'p-ok'], late: ['ມາຊ້າ ⏰', 'p-late'], absent: ['ຂາດ', 'p-bad'], leave: ['ລາ', 'p-lv'],
-    cancel: ['ງົດສອນ', 'p-cancel'], none: ['ບໍ່ມີການສະແກນ', 'p-cancel'], open: ['ເປີດສະແກນຢູ່', 'p-wait'], upcoming: ['ຍັງບໍ່ເຖິງ', 'p-lv'] };
+    cancel: ['ອາຈານບໍ່ຂື້ນສອນ', 'p-cancel'], none: ['ບໍ່ມີການສະແກນ', 'p-cancel'], open: ['ເປີດສະແກນຢູ່', 'p-wait'], upcoming: ['ຍັງບໍ່ເຖິງ', 'p-lv'] };
   var card = h('div', { class: 'card' }, h('div', { class: 'b', style: 'font-size:17px;margin-bottom:6px' }, 'ຄາບມື້ນີ້'));
   t.periods.forEach(function(p){
     var l = label[p.status] || label.upcoming;
@@ -395,6 +396,7 @@ function viewHome(){
   if (S.loading) root.appendChild(h('div', { class: 'muted sm', style: 'margin:6px 0' }, 'ກຳລັງອັບເດດຂໍ້ມູນ...'));
   else if (S.offline) root.appendChild(h('div', { class: 'info' }, 'ເຊື່ອມຕໍ່ບໍ່ໄດ້ — ກຳລັງສະແດງຂໍ້ມູນທີ່ບັນທຶກໄວ້ ກົດໂຫຼດໃໝ່ເພື່ອອັບເດດ'));
   var tc = todayCard(); if (tc) root.appendChild(tc);
+  var fc = fundHomeCard(); if (fc) root.appendChild(fc);
   root.appendChild(monthCard());
   root.appendChild(banner(st));
 
@@ -409,62 +411,50 @@ function viewHome(){
   return root;
 }
 
-// ---------- 2) ວິຊາ ----------
-function viewSubjects(){
-  var m = S.me, root = h('div', null);
-  // ເດືອນທີ່ມີຂໍ້ມູນ (ໃໝ່ສຸດກ່ອນ)
-  var mset = {};
-  m.items.forEach(function(i){ if (i.date) mset[i.date.slice(0, 7)] = 1; });
-  var months = Object.keys(mset).sort().reverse();
-  if (S.subMonth === undefined) S.subMonth = months.length ? months[0] : 'all';
-  if (S.subMonth !== 'all' && months.indexOf(S.subMonth) < 0) S.subMonth = 'all';
-
-  // ຄິດໄລ່ຕໍ່ວິຊາ (ແຕ່ລະວິຊາແຍກກັນ ເຊັ່ນ Statistics (L) ກັບ (T)) ຕາມເດືອນທີ່ເລືອກ
-  var subjects;
-  if (S.subMonth === 'all') subjects = m.subjects;
-  else {
-    var by = {}, order = [];
-    m.items.forEach(function(i){
-      if (i.date.slice(0, 7) !== S.subMonth || i.status === 'cancel') return;
-      var x = by[i.subject];
-      if (!x){ x = by[i.subject] = { name: i.subject, present: 0, absent: 0, leave: 0 }; order.push(x); }
-      if (i.status === 'present' || i.status === 'late') x.present++; else if (i.status === 'absent') x.absent++; else if (i.status === 'leave') x.leave++;
-    });
-    subjects = order.map(function(x){
-      var t = x.present + x.absent;
-      x.pct = t ? x.present * 100 / t : null;
-      x.absentPct = t ? x.absent * 100 / t : 0;
-      return x;
-    }).sort(function(a, b){ return b.absent - a.absent || (a.name < b.name ? -1 : 1); });
-  }
-
-  var monthName = function(k){ var p = /^(\d{4})-(\d{2})$/.exec(k); return p ? LAO_MONTHS[+p[2] - 1] + ' ' + p[1] : k; };
-  root.appendChild(h('div', { style: 'margin-bottom:12px' }, h('h1', { class: 'h1' }, 'ວິຊາຮຽນ'),
-    h('div', { class: 'muted sm' }, 'ການມາຮຽນແຍກຕາມວິຊາ · ' + (S.subMonth === 'all' ? 'ທັງໝົດ' : monthName(S.subMonth)) + ' · ' + subjects.length + ' ວິຊາ')));
-  if (months.length){
-    var chips = h('div', { class: 'chips', style: 'margin-bottom:10px;overflow-x:auto;flex-wrap:nowrap' });
-    months.concat(['all']).forEach(function(k){
-      var on = S.subMonth === k;
-      chips.appendChild(h('button', { type: 'button', class: 'chip' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', style: 'white-space:nowrap', onclick: function(){ S.subMonth = k; render(); } }, k === 'all' ? 'ທັງໝົດ' : monthName(k)));
-    });
-    root.appendChild(chips);
-  }
-  if (!subjects.length){ root.appendChild(h('div', { class: 'empty' }, 'ຍັງບໍ່ມີຂໍ້ມູນ')); return root; }
-  var list = h('div', { class: 'stack' });
-  subjects.forEach(function(s){
-    var warn = s.absentPct > m.stats.maxAbsentPct;
-    var tot = s.present + s.absent;
-    var ts = null; (m.subjects || []).forEach(function(x){ if (x.name === s.name) ts = x; });
-    var mx = m.stats.maxAbsentPct / 100, tden = ts ? ts.present + ts.absent : 0;
-    var cm = tden ? Math.floor((mx * tden - ts.absent) / (1 - mx)) : null;
-    var sub = 'ມາ ' + s.present + ' / ' + tot + ' ຄາບ · ຂາດ ' + s.absent + (s.leave ? ' · ລາ ' + s.leave : '') + (warn ? ' · ຄວນລະວັງ' : '');
-    list.appendChild(h('div', { class: 'lcard' + (warn ? ' warnc' : '') },
-      h('div', { class: 'lhead' }, h('div', { class: 'b t15' }, s.name), h('div', { class: 'b', style: 'font-size:17px' + (warn ? ';color:#92400e' : '') }, pctText(s.pct))),
-      h('div', { class: 'bar' }, h('i', { style: 'width:' + (s.pct === null ? 0 : s.pct) + '%' })),
-      h('div', { class: 't12' }, sub),
-      cm === null ? null : h('div', { style: 'margin-top:6px' }, h('span', { class: 'pill ' + (cm <= 0 ? 'p-bad' : cm === 1 ? 'p-late' : 'p-ok') }, cm <= 0 ? 'ບໍ່ຄວນຂາດອີກ (ຖືກເກນແລ້ວ)' : 'ຂາດໄດ້ອີກ ' + cm + ' ຄັ້ງ'))));
+// ---------- ເງິນຄັງຫ້ອງ ----------
+function fundHomeCard(){
+  var f = S.me.fund;
+  if (!f) return null;
+  var open = f.mine.filter(function(x){ return x.state !== 'paid'; });
+  if (!open.length) return null;
+  var card = h('div', { class: 'card', style: 'box-shadow:inset 0 0 0 2px #fde4e1,0 10px 30px rgba(60,90,160,.12);cursor:pointer', onclick: function(){ go('fund'); } },
+    h('div', { class: 'mh' }, h('div', { class: 'b', style: 'font-size:17px' }, '💰 ມີລາຍການເກັບເງິນ'), h('div', { class: 'pill p-bad' }, 'ຍັງບໍ່ໄດ້ຈ່າຍ ' + money(f.owe))));
+  open.slice(0, 3).forEach(function(x){
+    card.appendChild(h('div', { class: 't13', style: 'margin-top:4px' }, x.title + ' · ' + money(x.amount - x.paid) + (x.due ? ' · ກຳນົດ ' + fmtDate(x.due) : '')));
   });
-  root.appendChild(list);
+  if (open.length > 3) card.appendChild(h('div', { class: 't12', style: 'margin-top:4px' }, 'ແລະ ອີກ ' + (open.length - 3) + ' ລາຍການ'));
+  card.appendChild(h('div', { class: 't13', style: 'margin-top:8px;text-align:right;color:#2a62c9;font-weight:700' }, 'ເບິ່ງລາຍລະອຽດ ›'));
+  return card;
+}
+
+function viewFund(){
+  var f = S.me.fund, root = h('div', null);
+  root.appendChild(h('div', { style: 'margin-bottom:12px' }, h('h1', { class: 'h1' }, 'ເງິນຄັງຫ້ອງ'), h('div', { class: 'muted sm' }, 'ທຸກຄົນສາມາດເບິ່ງເງີນຄັງຫ້ອງ ແລະ ລາຍຈ່າຍໄດ້ບ່ອນນີ້')));
+  if (!f){ root.appendChild(h('div', { class: 'empty' }, 'ໂຫຼດຂໍ້ມູນເງິນຄັງບໍ່ໄດ້ ລອງໃໝ່ພາຍຫຼັງ')); return root; }
+  root.appendChild(h('div', { class: 'card', style: 'background:linear-gradient(135deg,#2a62c9,#4f86f0);color:#fff' },
+    h('div', { style: 'opacity:.85;font-size:13px' }, 'ເງິນຄົງເຫຼືອໃນຄັງຫ້ອງ'),
+    h('div', { style: 'font-size:32px;font-weight:800;margin:2px 0' }, money(f.balance)),
+    h('div', { style: 'opacity:.9;font-size:12.5px' }, 'ເກັບທັງໝົດ ' + money(f.collected) + ' · ໃຊ້ໄປ ' + money(f.spent))));
+  var open = f.mine.filter(function(x){ return x.state !== 'paid'; });
+  if (f.mine.length && !open.length){
+    root.appendChild(h('div', { class: 'card', style: 'background:linear-gradient(135deg,#15803d,#34b36b);color:#fff;text-align:center' },
+      h('div', { style: 'font-size:34px' }, '✓'), h('div', { class: 'b', style: 'font-size:18px' }, 'ບໍ່ມີລາຍການຄ້າງຈ່າຍ'),
+      h('div', { style: 'opacity:.9;font-size:12.5px;margin-top:2px' }, 'ຂອບໃຈທີ່ຮ່ວມມື · ຈ່າຍແລ້ວລວມ ' + money(f.paidSum))));
+  }
+  var mine = h('div', { class: 'card' }, h('div', { class: 'b', style: 'font-size:17px;margin-bottom:6px' }, 'ລາຍການເກັບເງິນຂອງຂ້ອຍ'));
+  if (!f.mine.length) mine.appendChild(h('div', { class: 'empty' }, 'ຍັງບໍ່ມີການເກັບເງິນ — ເມື່ອມີ ຄະນະຫ້ອງຈະແຈ້ງໃຫ້ເຫັນທີ່ນີ້'));
+  f.mine.forEach(function(x){
+    var pill = x.state === 'paid' ? h('div', { class: 'pill p-ok' }, 'ຈ່າຍແລ້ວ ✓') : x.state === 'partial' ? h('div', { class: 'pill p-late' }, 'ຈ່າຍບາງສ່ວນ') : h('div', { class: 'pill p-bad' }, 'ຄ້າງ');
+    var sub = money(x.amount) + (x.due ? ' · ກຳນົດ ' + fmtDate(x.due) : '') + (x.state === 'partial' ? ' · ຈ່າຍແລ້ວ ' + money(x.paid) + ' · ຍັງຄ້າງ ' + money(x.amount - x.paid) : '');
+    mine.appendChild(h('div', { class: 'trow' }, h('div', { style: 'flex:1' }, h('div', { class: 'b t15' }, x.title), h('div', { class: 'muted t12' }, sub)), pill));
+  });
+  root.appendChild(mine);
+  var ex = h('div', { class: 'card' }, h('div', { class: 'b', style: 'font-size:17px;margin-bottom:6px' }, 'ຈ່າຍໄປໃສແດ່'));
+  if (!f.exps.length) ex.appendChild(h('div', { class: 'empty' }, 'ຍັງບໍ່ມີລາຍຈ່າຍ'));
+  f.exps.forEach(function(e){
+    ex.appendChild(h('div', { class: 'trow' }, h('div', { style: 'flex:1' }, h('div', { class: 'b t15' }, e.item), h('div', { class: 'muted t12' }, fmtDate(e.date))), h('b', null, money(e.amount))));
+  });
+  root.appendChild(ex);
   return root;
 }
 
