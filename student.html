@@ -118,7 +118,7 @@ var TYPES = [
 var NAV = [
   { id: 'home', label: 'ພາບລວມ', icon: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>' },
   { id: 'fund', label: 'ເງິນຄັງ', icon: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 14.5h2"/>' },
-  { id: 'table', label: 'ຕາຕະລາງ', icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/>' },
+  { id: 'table', label: 'ຕາລາງ-ວຽກບ້ານ', icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/>' },
   { id: 'history', label: 'ປະຫວັດ', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
   { id: 'leave', label: 'ຂໍລາ', icon: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>' }
 ];
@@ -370,7 +370,7 @@ function monthCard(){
   card.appendChild(h('div', { class: 'lg' },
     h('span', null, h('i', { style: 'background:#22a05a' }), 'ມາ'), h('span', null, h('i', { style: 'background:#e5584b' }), 'ຂາດ'),
     h('span', null, h('i', { style: 'background:#f2c200' }), 'ມາຊ້າ'), h('span', null, h('i', { style: 'background:#3b6fd8' }), 'ລາ'), h('span', null, h('i', { style: 'background:#dfe5f1' }), 'ຍັງບໍ່ເຖິງ')));
-  card.appendChild(h('div', { class: 'muted', style: 'font-size:12px;margin-top:8px' }, 'ເລກ ຂາດ/ທັງເດືອນ ນັບຕາມຕາຕະລາງຮຽນ · ຄາບທີ່ລາອະນຸມັດ ແລະ ຄາບທີ່ອາຈານງົດສອນ ບໍ່ນັບເປັນການຂາດ'));
+  card.appendChild(h('div', { class: 'muted', style: 'font-size:12px;margin-top:8px' }, 'ເລກ ຂາດ/ທັງເດືອນ ນັບຕາມຕາລາງ-ວຽກບ້ານຮຽນ · ຄາບທີ່ລາອະນຸມັດ ແລະ ຄາບທີ່ອາຈານງົດສອນ ບໍ່ນັບເປັນການຂາດ'));
   return card;
 }
 
@@ -502,7 +502,7 @@ function leavePill(st){
   if (st === 'rejected') return h('div', { class: 'pill p-bad' }, 'ບໍ່ອະນຸມັດ');
   return h('div', { class: 'pill p-wait' }, 'ລໍຖ້າພິຈາລະນາ');
 }
-// ---------- ຕາຕະລາງ ----------
+// ---------- ຕາລາງ-ວຽກບ້ານ ----------
 // ---------- ວຽກບ້ານ (ທຸກຄົນເພີ່ມໄດ້ ທຸກຄົນເຫັນ) ----------
 function hwDoneMap(){ try { return JSON.parse(load('hwDone_' + S.code) || '{}'); } catch (e) { return {}; } }
 function hwSetDone(id, on){ var m = hwDoneMap(); if (on) m[id] = 1; else delete m[id]; save('hwDone_' + S.code, JSON.stringify(m)); }
@@ -589,9 +589,9 @@ function hwCard(){
 
 function viewTable(){
   var m = S.me, w = m.week, root = h('div', null);
-  root.appendChild(h('div', { style: 'margin-bottom:12px' }, h('h1', { class: 'h1' }, 'ຕາຕະລາງຮຽນ'), h('div', { class: 'muted sm' }, 'ອາທິດນີ້ · ວັນນີ້ເນັ້ນສີຟ້າ · ຄາບທີ່ງົດສອນຂີດຂ້າ')));
+  root.appendChild(h('div', { style: 'margin-bottom:12px' }, h('h1', { class: 'h1' }, 'ຕາລາງ-ວຽກບ້ານຮຽນ'), h('div', { class: 'muted sm' }, 'ອາທິດນີ້ · ວັນນີ້ເນັ້ນສີຟ້າ · ຄາບທີ່ງົດສອນຂີດຂ້າ')));
   root.appendChild(hwCard());
-  if (!w || !w.days){ root.appendChild(h('div', { class: 'empty' }, 'ຍັງບໍ່ມີຕາຕະລາງ')); return root; }
+  if (!w || !w.days){ root.appendChild(h('div', { class: 'empty' }, 'ຍັງບໍ່ມີຕາລາງ-ວຽກບ້ານ')); return root; }
   var cancel = {}; (w.canceled || []).forEach(function(k){ cancel[k] = 1; });
   var dates = {}, base = parseYMD(w.start);
   for (var d = 1; d <= 7; d++) dates[d] = ymdOf(new Date(base.y, base.m - 1, base.d + d - 1));
