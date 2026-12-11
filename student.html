@@ -503,7 +503,7 @@ function leavePill(st){
   return h('div', { class: 'pill p-wait' }, 'ລໍຖ້າພິຈາລະນາ');
 }
 // ---------- ຕາຕະລາງ ----------
-// ---------- ການບ້ານ (ທຸກຄົນເພີ່ມໄດ້ ທຸກຄົນເຫັນ) ----------
+// ---------- ວຽກບ້ານ (ທຸກຄົນເພີ່ມໄດ້ ທຸກຄົນເຫັນ) ----------
 function hwDoneMap(){ try { return JSON.parse(load('hwDone_' + S.code) || '{}'); } catch (e) { return {}; } }
 function hwSetDone(id, on){ var m = hwDoneMap(); if (on) m[id] = 1; else delete m[id]; save('hwDone_' + S.code, JSON.stringify(m)); }
 function dueInfo(due){
@@ -522,7 +522,7 @@ function hwHomeCard(){
   var near = hwNearCount();
   if (!near.length) return null;
   var card = h('div', { class: 'card', style: 'cursor:pointer', onclick: function(){ go('table'); } },
-    h('div', { class: 'mh' }, h('div', { class: 'b', style: 'font-size:17px' }, '📚 ການບ້ານໃກ້ກຳນົດ'), h('div', { class: 'pill p-late' }, near.length + ' ລາຍການ')));
+    h('div', { class: 'mh' }, h('div', { class: 'b', style: 'font-size:17px' }, '📚 ວຽກບ້ານໃກ້ກຳນົດ'), h('div', { class: 'pill p-late' }, near.length + ' ລາຍການ')));
   near.slice(0, 3).forEach(function(x){
     card.appendChild(h('div', { class: 't13', style: 'margin-top:4px' }, h('b', null, x.subject), ' · ' + x.text.slice(0, 40) + (x.text.length > 40 ? '…' : '') + ' · ' + dueInfo(x.due).text));
   });
@@ -533,9 +533,9 @@ function hwTomorrowYMD(){ var d = new Date(); d.setDate(d.getDate() + 1); return
 function hwCard(){
   var m = S.me, list = m.hw || [], done = hwDoneMap();
   var card = h('div', { class: 'card' });
-  card.appendChild(h('div', { class: 'mh' }, h('div', { class: 'b', style: 'font-size:17px' }, '📚 ການບ້ານ'), h('div', { class: 'muted t12' }, 'ທຸກຄົນເພີ່ມ/ເຫັນໄດ້')));
+  card.appendChild(h('div', { class: 'mh' }, h('div', { class: 'b', style: 'font-size:17px' }, '📚 ວຽກບ້ານ'), h('div', { class: 'muted t12' }, 'ທຸກຄົນເພີ່ມ/ເຫັນໄດ້')));
   if (S.hwFlash) card.appendChild(h('div', { class: 'flash', role: 'status' }, S.hwFlash));
-  if (!list.length) card.appendChild(h('div', { class: 'empty', style: 'padding:12px 8px' }, 'ຍັງບໍ່ມີການບ້ານ 🎉'));
+  if (!list.length) card.appendChild(h('div', { class: 'empty', style: 'padding:12px 8px' }, 'ຍັງບໍ່ມີວຽກບ້ານ 🎉'));
   list.forEach(function(x){
     var di = dueInfo(x.due), on = !!done[x.id];
     var chk = h('button', { type: 'button', class: 'hwc' + (on ? ' on' : ''), 'aria-label': 'ເຮັດແລ້ວ', 'aria-pressed': on ? 'true' : 'false', onclick: function(){ hwSetDone(x.id, !on); render(); } }, on ? '✓' : '');
@@ -544,8 +544,8 @@ function hwCard(){
       h('div', { class: 't12', style: 'margin-top:2px' }, x.subject + ' · ເພີ່ມໂດຍ ' + x.byName),
       h('div', { style: 'margin-top:5px' }, h('span', { class: 'pill ' + (on ? 'p-ok' : di.cls) }, on ? 'ເຮັດແລ້ວ' : di.text)));
     var row = h('div', { class: 'hw' + (on ? ' done' : '') }, chk, body);
-    if (x.mine) row.appendChild(h('button', { type: 'button', class: 'hwx', title: 'ລົບ', 'aria-label': 'ລົບການບ້ານ', onclick: function(){
-      if (!window.confirm('ລົບການບ້ານນີ້?')) return;
+    if (x.mine) row.appendChild(h('button', { type: 'button', class: 'hwx', title: 'ລົບ', 'aria-label': 'ລົບວຽກບ້ານ', onclick: function(){
+      if (!window.confirm('ລົບວຽກບ້ານນີ້?')) return;
       call({ api: 'hwDel', code: S.code, pass: S.pass, id: x.id }).then(function(r){
         if (r.status === 'ok'){ S.me.hw = S.me.hw.filter(function(y){ return y.id !== x.id; }); render(); loadMe(null, true); }
         else window.alert(r.status === 'forbidden' ? 'ລົບໄດ້ສະເພາະຄົນທີ່ເພີ່ມ ຫຼື ຫົວໜ້າຫ້ອງ' : 'ລົບບໍ່ສຳເລັດ ລອງໃໝ່');
@@ -554,12 +554,12 @@ function hwCard(){
     card.appendChild(row);
   });
   if (!S.hwForm){
-    card.appendChild(h('button', { class: 'btn', type: 'button', style: 'margin-top:12px', onclick: function(){ S.hwFlash = ''; S.hwForm = { subject: (m.schedOrder || [])[0] || 'ອື່ນໆ', text: '', due: hwTomorrowYMD() }; render(); } }, '＋ ເພີ່ມການບ້ານ'));
+    card.appendChild(h('button', { class: 'btn', type: 'button', style: 'margin-top:12px', onclick: function(){ S.hwFlash = ''; S.hwForm = { subject: (m.schedOrder || [])[0] || 'ອື່ນໆ', text: '', due: hwTomorrowYMD() }; render(); } }, '＋ ເພີ່ມວຽກບ້ານ'));
     return card;
   }
   var f = S.hwForm, subs = (m.schedOrder || []).slice(); if (subs.indexOf('ອື່ນໆ') < 0) subs.push('ອື່ນໆ');
   var form = h('div', { style: 'margin-top:12px;padding-top:12px;border-top:1px solid #dfe6f3' });
-  form.appendChild(h('div', { class: 'b t15', style: 'margin-bottom:8px' }, 'ເພີ່ມການບ້ານໃໝ່'));
+  form.appendChild(h('div', { class: 'b t15', style: 'margin-bottom:8px' }, 'ເພີ່ມວຽກບ້ານໃໝ່'));
   var chips = h('div', { class: 'chips', style: 'margin-bottom:12px' });
   subs.forEach(function(s2){
     chips.appendChild(h('button', { type: 'button', class: 'chip' + (f.subject === s2 ? ' on' : ''), 'aria-pressed': f.subject === s2 ? 'true' : 'false', onclick: function(){ f.subject = s2; render(); } }, s2));
@@ -569,17 +569,17 @@ function hwCard(){
   var di = h('input', { type: 'date', min: todayYMD() }); di.value = f.due; di.onchange = function(){ f.due = di.value; };
   form.appendChild(h('label', { class: 'field' }, h('span', null, 'ລາຍລະອຽດ'), ta));
   form.appendChild(h('label', { class: 'field' }, h('span', null, 'ກຳນົດສົ່ງ'), di));
-  var err = h('div', { class: 'err', role: 'alert' }), send = h('button', { class: 'btn', type: 'button' }, 'ບັນທຶກການບ້ານ');
+  var err = h('div', { class: 'err', role: 'alert' }), send = h('button', { class: 'btn', type: 'button' }, 'ບັນທຶກວຽກບ້ານ');
   send.onclick = function(){
     err.textContent = '';
     if (f.text.trim().length < 2){ err.textContent = 'ກະລຸນາໃສ່ລາຍລະອຽດ'; return; }
     if (!f.due || f.due < todayYMD()){ err.textContent = 'ກະລຸນາເລືອກກຳນົດສົ່ງ (ບໍ່ກ່ອນມື້ນີ້)'; return; }
     send.disabled = true; send.textContent = 'ກຳລັງບັນທຶກ...';
     call({ api: 'hwAdd', code: S.code, pass: S.pass, subject: f.subject, text: f.text.trim(), due: f.due }).then(function(r){
-      if (r.status === 'ok'){ S.hwForm = null; S.hwFlash = 'ເພີ່ມການບ້ານແລ້ວ ທຸກຄົນເຫັນທັນທີ'; loadMe(); return; }
-      send.disabled = false; send.textContent = 'ບັນທຶກການບ້ານ';
+      if (r.status === 'ok'){ S.hwForm = null; S.hwFlash = 'ເພີ່ມວຽກບ້ານແລ້ວ ທຸກຄົນເຫັນທັນທີ'; loadMe(); return; }
+      send.disabled = false; send.textContent = 'ບັນທຶກວຽກບ້ານ';
       err.textContent = ({ toomany: 'ເພີ່ມໄດ້ສູງສຸດ 10 ລາຍການຕໍ່ມື້', baddue: 'ກຳນົດສົ່ງບໍ່ຖືກຕ້ອງ', notext: 'ກະລຸນາໃສ່ລາຍລະອຽດ', badlogin: 'ຕ້ອງເຂົ້າສູ່ລະບົບໃໝ່', busy: 'ລະບົບຍຸ່ງ ລອງໃໝ່' })[r.status] || 'ບັນທຶກບໍ່ສຳເລັດ ລອງໃໝ່';
-    }).catch(function(e){ send.disabled = false; send.textContent = 'ບັນທຶກການບ້ານ'; err.textContent = netMessage(e); });
+    }).catch(function(e){ send.disabled = false; send.textContent = 'ບັນທຶກວຽກບ້ານ'; err.textContent = netMessage(e); });
   };
   var cancel = h('button', { class: 'btn light', type: 'button', style: 'margin-top:8px', onclick: function(){ S.hwForm = null; render(); } }, 'ຍົກເລີກ');
   form.appendChild(err); form.appendChild(send); form.appendChild(cancel);
