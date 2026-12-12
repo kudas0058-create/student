@@ -261,7 +261,7 @@ function renderLogin(msg){
     h('label', { class: 'field' }, h('span', null, 'ລະຫັດຜ່ານ'), pass),
     err, btn);
   app.appendChild(h('div', null,
-    h('h1', { class: 'ttl' }, 'Student'),
+    h('h1', { class: 'ttl' }, 'ແອັບນັກຮຽນ'),
     h('div', { class: 'glass' }, form),
     h('div', { class: 'note' }, 'ເບິ່ງການມາຮຽນ ແລະ ຂໍລາໄດ້ທີ່ນີ້', h('br'), 'ຖ້າລືມລະຫັດຜ່ານ ໃຫ້ຖາມຄະນະຫ້ອງ')));
 }
@@ -437,7 +437,7 @@ function todoItems(){
   var m = S.me, out = [], done = hwDoneMap();
   (m.hw || []).forEach(function(x){
     var di = dueInfo(x.due);
-    if (!done[x.id] && di.d <= 2) out.push({ ic: '📚', bg: '#fff1d6', title: 'ວຽກບ້ານ ' + x.subject, sub: x.text, pill: di.text, cls: di.cls, go: function(){ goStudy('hw'); } });
+    if (!done[x.id] && di.d <= 7) out.push({ ic: '📚', bg: '#fff1d6', title: 'ວຽກບ້ານ ' + x.subject, sub: x.text, pill: di.text, cls: di.cls, go: function(){ goStudy('hw'); } });
   });
   if (m.fund) m.fund.mine.forEach(function(x){
     if (x.state !== 'paid') out.push({ ic: '💰', bg: '#fde4e1', title: 'ຄ້າງເງິນຄັງ ' + money(x.amount - x.paid), sub: x.title, pill: 'ຄ້າງ', cls: 'p-bad', go: function(){ go('fund'); } });
@@ -684,7 +684,7 @@ function hwView(){
   if (S.hwFlash) root.appendChild(h('div', { class: 'flash', role: 'status' }, S.hwFlash));
   if (S.hwForm) root.appendChild(hwFormCard());
   var open = list.filter(function(x){ return !done[x.id]; }), fin = list.filter(function(x){ return !!done[x.id]; });
-  root.appendChild(h('div', { class: 'sec' }, 'ໃກ້ກຳນົດ'));
+  root.appendChild(h('div', { class: 'sec' }, 'ຍັງບໍ່ທັນເຮັດ'));
   var c1 = h('div', { class: 'card lst' });
   if (!open.length) c1.appendChild(h('div', { class: 'empty', style: 'padding:14px 8px' }, 'ຍັງບໍ່ມີວຽກບ້ານ 🎉'));
   open.forEach(function(x){ c1.appendChild(hwRow(x, done)); });
@@ -786,7 +786,7 @@ function viewStudy(){
   if (!S.studyTab) S.studyTab = 'table';
   var root = h('div', null);
   root.appendChild(pageHead('ຮຽນ', 'ຕາລາງ · ວຽກບ້ານ · ການມາຮຽນ ຢູ່ບ່ອນດຽວ'));
-  var done = hwDoneMap(), pending = (S.me.hw || []).filter(function(x){ return !done[x.id] && dueInfo(x.due).d <= 2; }).length;
+  var done = hwDoneMap(), pending = (S.me.hw || []).filter(function(x){ return !done[x.id] && dueInfo(x.due).d <= 7; }).length;
   var seg = h('div', { class: 'seg' });
   tabs.forEach(function(t){
     var b = h('button', { type: 'button', class: S.studyTab === t[0] ? 'on' : '', 'aria-pressed': S.studyTab === t[0] ? 'true' : 'false', onclick: function(){ S.studyTab = t[0]; render(); window.scrollTo(0, 0); } }, t[1]);
