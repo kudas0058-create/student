@@ -85,6 +85,8 @@
   .flash{background:#e3f4ea;color:#14532d;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-size:14px;font-weight:600}
   .info{background:#e6eefc;border-radius:16px;padding:10px 14px;font-size:13px;color:#1e3a8a;line-height:1.5;margin-bottom:12px}
   .lcard{background:rgba(255,255,255,.88);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+  .lcx{align-self:flex-start;margin-top:4px;border:0;background:#fde4e1;color:#9b1c12;font-weight:700;font-size:13px;padding:8px 14px;border-radius:99px;min-height:40px;cursor:pointer}
+  .tbar{height:6px;border-radius:99px;background:#e8edf6;margin-top:6px;overflow:hidden}.tbar i{display:block;height:100%;border-radius:99px}
   .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
   .cls{display:flex;align-items:center;gap:10px;font-size:14px;padding:2px 0}
   .cls .dot{width:22px;height:22px;flex:none;border-radius:50%;background:#2a62c9;color:#fff;display:flex;align-items:center;justify-content:center}
@@ -334,20 +336,45 @@ function statusPill(st){
 
 // ---------- 1) ພາບລວມ ----------
 function banner(st){
-  var cls, ic, t1, t2;
-  if (st.present + st.absent === 0){
+  var cls, ic, t1, t2, subs = ((S.me && S.me.subjects) || []).filter(function(x){ return x.held > 0; });
+  var worst = null, tight = null;
+  subs.forEach(function(x){
+    if (!worst || x.absentPct > worst.absentPct) worst = x;
+    if (!tight || x.canMiss < tight.canMiss) tight = x;
+  });
+  var mx = st.maxAbsentPct;
+  if (!st.total){
     cls = 'gray'; ic = 'ℹ'; t1 = 'ຍັງບໍ່ມີຂໍ້ມູນການຮຽນ'; t2 = 'ເມື່ອມີການເຊັກຊື່ ສະຖິຕິຈະສະແດງຢູ່ບ່ອນນີ້';
-  } else if (st.absentPct > st.maxAbsentPct){
+  } else if (worst && worst.absentPct > mx){
     cls = 'bad'; ic = '!'; t1 = 'ເກີນເກນການຂາດຮຽນ';
-    t2 = 'ຂາດ ' + Math.round(st.absentPct) + '% ເກີນເກນ ' + st.maxAbsentPct + '% ກະລຸນາຕິດຕໍ່ອາຈານ';
-  } else if (st.canMiss <= 2){
+    t2 = 'ວິຊາ ' + worst.name + ' ຂາດ ' + worst.absentPct + '% ເກີນເກນ ' + mx + '% ກະລຸນາຕິດຕໍ່ອາຈານ';
+  } else if (tight && tight.canMiss <= 2){
     cls = 'warn'; ic = '!'; t1 = 'ໃກ້ເຖິງເກນການຂາດຮຽນ';
-    t2 = st.canMiss <= 0 ? 'ບໍ່ຄວນຂາດຕື່ມອີກ (ເກນຂາດສູງສຸດ ' + st.maxAbsentPct + '%)' : 'ຂາດໄດ້ອີກພຽງ ' + st.canMiss + ' ຄາບ (ເກນຂາດສູງສຸດ ' + st.maxAbsentPct + '%)';
+    t2 = 'ວິຊາ ' + tight.name + (tight.canMiss <= 0 ? ' ບໍ່ຄວນຂາດຕື່ມອີກ' : ' ຂາດໄດ້ອີກພຽງ ' + tight.canMiss + ' ຄັ້ງ') + ' (ເກນ ' + mx + '%)';
   } else {
     cls = 'ok'; ic = '✓'; t1 = 'ຢູ່ໃນເກນປອດໄພ';
-    t2 = 'ຂາດໄດ້ອີກ ' + st.canMiss + ' ຄາບ (ເກນຂາດສູງສຸດ ' + st.maxAbsentPct + '%)';
+    t2 = tight ? 'ວິຊາທີ່ຕຶງສຸດ ' + tight.name + ' ຂາດໄດ້ອີກ ' + tight.canMiss + ' ຄັ້ງ (ເກນ ' + mx + '%)' : 'ເກນຂາດສູງສຸດ ' + mx + '%';
   }
   return h('div', { class: 'status ' + cls, role: 'status' }, h('div', { class: 'sdot' }, ic), h('div', null, h('b', null, t1), h('span', null, t2)));
+}
+// ສະຫຼຸບການຂາດແຍກຕາມວິຊາ ໃນເທີມປັດຈຸບັນ (ຕົວຫານ = ຈຳນວນຄັ້ງທີ່ອາຈານຂຶ້ນສອນຈິງ)
+function termCard(){
+  var m = S.me, t = m.term, mx = m.stats.maxAbsentPct;
+  var subs = (m.subjects || []).filter(function(x){ return x.held > 0 || x.teacherAbs > 0; });
+  var card = h('div', { class: 'card' },
+    h('div', { class: 'mh' }, h('div', { class: 'b', style: 'font-size:17px' }, 'ສະຫຼຸບການຂາດ' + (t ? ' · ' + t.name : '')), h('div', { class: 'pill p-lv' }, 'ແຍກຕາມວິຊາ')));
+  card.appendChild(h('div', { class: 't12 muted', style: 'margin:2px 0 8px' }, (t ? 'ຕັ້ງແຕ່ ' + fmtDate(t.from, true) + ' · ' : 'ຍັງບໍ່ໄດ້ເປີດເທີມ ນັບທຸກຄາບທີ່ມີ · ') + 'ເກນຂາດສູງສຸດ ' + mx + '% · ມາສາຍນັບເຄິ່ງຂາດ'));
+  if (!subs.length){ card.appendChild(h('div', { class: 'empty' }, 'ຍັງບໍ່ມີຂໍ້ມູນ')); return card; }
+  subs.forEach(function(x){
+    var bad = x.absentPct > mx, warn = !bad && x.absentPct > 0 && x.canMiss !== null && x.canMiss <= 1;
+    var col = bad ? '#e5584b' : warn ? '#f09a1a' : '#22a05a';
+    var det = 'ຂຶ້ນສອນ ' + x.held + ' ຄັ້ງ · ຂາດ ' + x.absent + (x.late ? ' · ມາສາຍ ' + x.late : '') + (x.leave ? ' · ລາ ' + x.leave : '') + (x.teacherAbs ? ' · ອາຈານງົດສອນ ' + x.teacherAbs + ' ຄັ້ງ' : '');
+    card.appendChild(h('div', { class: 'sj' },
+      h('div', { class: 'sjh' }, h('div', { class: 'b t15' }, x.name), h('b', { style: 'font-size:20px;color:' + col }, x.absentPct + '%')),
+      h('div', { class: 't12 muted' }, det),
+      h('div', { class: 'tbar' }, h('i', { style: 'width:' + Math.min(100, x.absentPct * 100 / mx) + '%;background:' + col }))));
+  });
+  return card;
 }
 
 // ---------- ຫົວໜ້າທຸກໜ້າ + ເມນູໂປຣໄຟລ໌ ----------
@@ -795,7 +822,7 @@ function viewStudy(){
   });
   root.appendChild(seg);
   if (S.studyTab === 'hw') root.appendChild(hwView());
-  else if (S.studyTab === 'att'){ root.appendChild(monthCard()); root.appendChild(viewHistory()); }
+  else if (S.studyTab === 'att'){ root.appendChild(termCard()); root.appendChild(monthCard()); root.appendChild(viewHistory()); }
   else root.appendChild(studyTable());
   return root;
 }
@@ -843,10 +870,27 @@ function viewLeave(){
       h('div', { class: 'lhead' }, h('div', { class: 'b', style: 'font-size:16px' }, l.type), leavePill(l.status)),
       h('div', { class: 'b t15' }, when),
       h('div', { class: 't13' }, 'ກະທົບ ' + l.classes + ' ຄາບ · ' + l.reason),
-      h('div', { class: 't12' }, 'ສົ່ງເມື່ອ ' + l.at + (l.note ? ' · ໝາຍເຫດ: ' + l.note : ''))));
+      h('div', { class: 't12' }, 'ສົ່ງເມື່ອ ' + l.at + (l.note ? ' · ໝາຍເຫດ: ' + l.note : '')),
+      l.canCancel ? h('button', { class: 'lcx', type: 'button', onclick: function(){ cancelLeave(l); } }, 'ຍົກເລີກຄຳຂໍລານີ້') : null));
   });
   root.appendChild(list);
   return root;
+}
+
+
+// ຍົກເລີກຄຳຂໍລາຂອງຕົນເອງ (ລໍຖ້າພິຈາລະນາ ຫຼື ອະນຸມັດແລ້ວແຕ່ຍັງບໍ່ເຖິງວັນລາ) — ລຶບອອກຈາກລາຍການທັນທີ
+function cancelLeave(l){
+  var msg = l.status === 'approved' ? 'ຄຳຂໍລານີ້ອະນຸມັດແລ້ວ ຍົກເລີກຈະເຮັດໃຫ້ວັນນັ້ນນັບເປັນການຂາດຮຽນຕາມປົກກະຕິ ຍົກເລີກບໍ?' : 'ຍົກເລີກຄຳຂໍລານີ້ບໍ?';
+  if (!window.confirm(msg)) return;
+  var prev = S.me.leaves.slice();
+  S.me.leaves = S.me.leaves.filter(function(x){ return x.id !== l.id; });
+  S.flash = 'ຍົກເລີກຄຳຂໍລາແລ້ວ'; render();
+  call({ api: 'leaveCancel', code: S.code, pass: S.pass, id: l.id }).then(function(r){
+    if (r.status === 'ok'){ refresh(true); return; }
+    S.me.leaves = prev;
+    S.flash = r.status === 'locked' ? 'ຍົກເລີກບໍ່ໄດ້ ເພາະຜ່ານມາແລ້ວ ຫຼື ຖືກພິຈາລະນາແລ້ວ' : 'ຍົກເລີກບໍ່ສຳເລັດ ກະລຸນາລອງໃໝ່';
+    render();
+  }).catch(function(){ S.me.leaves = prev; S.flash = 'ເຊື່ອມຕໍ່ບໍ່ໄດ້ ກະລຸນາລອງໃໝ່'; render(); });
 }
 
 // ---------- 5) ແບບຟອມຂໍລາ ----------
