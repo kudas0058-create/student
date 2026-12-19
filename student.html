@@ -46,6 +46,7 @@
   .trow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 14px;margin-top:8px}
   .sj{background:#fff;border-radius:16px;padding:10px 14px;margin-top:8px}.sj.w{background:#fff4f2;box-shadow:inset 4px 0 0 #e5584b}
   .sjh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .dt.cx{background:#8b5cf6}
   .dots{display:flex;gap:6px;margin-top:8px}.dt{flex:1;max-width:44px;height:10px;border-radius:999px;background:#dfe5f1}
   .dt.late{background:#f2c200}.dt.ok{background:#22a05a}.dt.bad{background:#e5584b}.dt.lv{background:#3b6fd8}
   .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#444;margin-top:12px}.lg i{display:inline-block;width:14px;height:8px;border-radius:99px;margin-right:4px}
@@ -403,7 +404,7 @@ function monthCard(){
   var mname = p ? LAO_MONTHS[+p[2] - 1] + ' ' + p[1] : '';
   var by = {};
   m.items.slice().reverse().forEach(function(i){          // ເກົ່າ -> ໃໝ່
-    if (i.date.slice(0, 7) !== mk || i.status === 'cancel') return;
+    if (i.date.slice(0, 7) !== mk) return;
     (by[i.subject] = by[i.subject] || []).push(i.status);
   });
   var counts = sched[mk] || {}, names = (m.schedOrder || []).slice();
@@ -412,17 +413,18 @@ function monthCard(){
   names.forEach(function(n){
     var st = by[n] || [], tot = Math.max(counts[n] || 0, st.length);
     if (!tot) return;
-    var a = 0;
-    st.forEach(function(x){ if (x === 'present') P++; else if (x === 'late') LT++; else if (x === 'absent'){ A++; a++; } else L++; });
+    var a = 0, cx = 0;
+    st.forEach(function(x){ if (x === 'cancel') cx++; else if (x === 'present') P++; else if (x === 'late') LT++; else if (x === 'absent'){ A++; a++; } else L++; });
     var dots = h('div', { class: 'dots' });
     for (var i = 0; i < tot; i++){
-      var c = i < st.length ? (st[i] === 'present' ? 'ok' : st[i] === 'late' ? 'late' : st[i] === 'absent' ? 'bad' : 'lv') : '';
+      var c = i < st.length ? (st[i] === 'cancel' ? 'cx' : st[i] === 'present' ? 'ok' : st[i] === 'late' ? 'late' : st[i] === 'absent' ? 'bad' : 'lv') : '';
       dots.appendChild(h('i', { class: 'dt ' + c }));
     }
     rows.push(h('div', { class: 'sj' + (a ? ' w' : '') },
       h('div', { class: 'sjh' }, h('div', { class: 'b t15' }, n),
         h('div', { style: 'white-space:nowrap' }, h('b', { style: 'font-size:20px;color:' + (a ? '#b42318' : '#15803d') }, a), h('span', { class: 'muted t15' }, '/' + tot))),
-      dots));
+      dots,
+      cx ? h('div', { class: 't12', style: 'color:#6d28d9;margin-top:6px' }, '● ອາຈານບໍ່ຂຶ້ນສອນ ' + cx + ' ຄາບ (ບໍ່ນັບເປັນການຂາດ)') : null));
   });
   var card = h('div', { class: 'card' },
     h('div', { class: 'mh' }, h('div', { class: 'b', style: 'font-size:17px' }, 'ການຂາດຮຽນເດືອນນີ້'), h('div', { class: 'pill p-lv' }, mname)));
@@ -443,7 +445,7 @@ function monthCard(){
   else rows.forEach(function(r){ card.appendChild(r); });
   card.appendChild(h('div', { class: 'lg' },
     h('span', null, h('i', { style: 'background:#22a05a' }), 'ມາ'), h('span', null, h('i', { style: 'background:#e5584b' }), 'ຂາດ'),
-    h('span', null, h('i', { style: 'background:#f2c200' }), 'ມາຊ້າ'), h('span', null, h('i', { style: 'background:#3b6fd8' }), 'ລາ'), h('span', null, h('i', { style: 'background:#dfe5f1' }), 'ຍັງບໍ່ເຖິງ')));
+    h('span', null, h('i', { style: 'background:#f2c200' }), 'ມາຊ້າ'), h('span', null, h('i', { style: 'background:#3b6fd8' }), 'ລາ'), h('span', null, h('i', { style: 'background:#8b5cf6' }), 'ອາຈານບໍ່ຂຶ້ນສອນ'), h('span', null, h('i', { style: 'background:#dfe5f1' }), 'ຍັງບໍ່ເຖິງ')));
   card.appendChild(h('div', { class: 'muted', style: 'font-size:12px;margin-top:8px' }, 'ເລກ ຂາດ/ທັງເດືອນ ນັບຕາມຕາລາງ-ວຽກບ້ານຮຽນ · ຄາບທີ່ລາອະນຸມັດ ແລະ ຄາບທີ່ອາຈານງົດສອນ ບໍ່ນັບເປັນການຂາດ'));
   return card;
 }
