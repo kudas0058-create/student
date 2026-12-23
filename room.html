@@ -192,7 +192,7 @@ var TYPES = [
   { id: 'other', label: 'ອື່ນໆ' }
 ];
 var NAV = [
-  { id: 'home', label: 'ໜ້າຫຼັກ', icon: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>' },
+  { id: 'home', label: 'ວັນນີ້', icon: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>' },
   { id: 'study', label: 'ຮຽນ', icon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>' },
   { id: 'fund', label: 'ເງິນຄັງ', icon: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 14.5h2"/>' },
   { id: 'leave', label: 'ຂໍລາ', icon: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>' }
@@ -506,7 +506,7 @@ function monthCard(){
   return card;
 }
 
-// ---------- ມື້ນີ້ (ໜ້າຫຼັກ) ----------
+// ---------- ວັນນີ້ (ໜ້າຫຼັກ) ----------
 function todayList(){
   var t = S.me.today, ymd = todayYMD();
   var card = h('div', { class: 'card lst' });
@@ -970,7 +970,7 @@ function quickLeave(){
     call({ api: 'leaveSubmit', code: S.code, pass: S.pass, type: q.type, from: ymd, to: ymd, reason: label }).then(function(r){
       if (r.status === 'ok'){ S.flash = 'ສົ່ງຄຳຂໍແລ້ວ ລໍຖ້າຄະນະຫ້ອງພິຈາລະນາ'; S.quick = null; loadMe(); return; }
       btn.disabled = false; btn.textContent = 'ສົ່ງຄຳຂໍລາ';
-      err.textContent = ({ overlap: 'ມີຄຳຂໍລາທັບຊ້ອນມື້ນີ້ແລ້ວ', toomany: 'ມີຄຳຂໍທີ່ລໍຖ້າຫຼາຍເກີນໄປ', busy: 'ລະບົບຍຸ່ງ ລອງໃໝ່', badlogin: 'ຕ້ອງເຂົ້າສູ່ລະບົບໃໝ່', badrange: 'ວັນທີບໍ່ຖືກຕ້ອງ' })[r.status] || 'ສົ່ງບໍ່ສຳເລັດ ລອງໃໝ່';
+      err.textContent = ({ overlap: 'ມີຄຳຂໍລາທັບຊ້ອນວັນນີ້ແລ້ວ', toomany: 'ມີຄຳຂໍທີ່ລໍຖ້າຫຼາຍເກີນໄປ', busy: 'ລະບົບຍຸ່ງ ລອງໃໝ່', badlogin: 'ຕ້ອງເຂົ້າສູ່ລະບົບໃໝ່', badrange: 'ວັນທີບໍ່ຖືກຕ້ອງ' })[r.status] || 'ສົ່ງບໍ່ສຳເລັດ ລອງໃໝ່';
     }).catch(function(e){ btn.disabled = false; btn.textContent = 'ສົ່ງຄຳຂໍລາ'; err.textContent = netMessage(e); });
   };
   card.appendChild(err); card.appendChild(btn);
