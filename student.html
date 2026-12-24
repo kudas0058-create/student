@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google" content="notranslate">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eaf0fb">
 <title>ແອັບນັກສືກສາ</title>
 <script>try{var _t=localStorage.getItem("ui_theme")||"",_d=localStorage.getItem("ui_dark")==="1";if(_t)document.documentElement.classList.add("t-"+_t);if(_d)document.documentElement.classList.add("dark")}catch(e){}</script>
@@ -442,7 +443,7 @@ function cardNode(cfg, code, name, bgOverride){
   box.appendChild(q);
   return box;
 }
-var CD_CSS = '.cdbox{position:relative;width:100%;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);background:#1e293b;line-height:0}' +
+var CD_CSS = '.cdbox{color-scheme:only light;forced-color-adjust:none;position:relative;width:100%;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);background:#1e293b;line-height:0}' +
  '.cdbox.cdnobg{aspect-ratio:5/8;background:linear-gradient(160deg,var(--ac,#2563eb),var(--ac2,#1d4ed8))}' +
  '.cdbg{display:block;width:100%;height:auto}' +
  '.cdq{position:absolute;transform:translate(-50%,-50%);line-height:1.2;text-align:center}' +
@@ -457,7 +458,7 @@ function openCard(){
   var m = S.me, ov = h('div', { class: 'cdov', role: 'dialog', 'aria-label': 'ບັດສະແກນ' });
   function close(){ if (ov.parentNode) ov.parentNode.removeChild(ov); try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
   ov.appendChild(h('div', { class: 'cdw' }, cardNode(m.card, m.code, m.name)));
-  ov.appendChild(h('div', { class: 'cdhint' }, 'ໃຫ້ຫົວໜ້າຫ້ອງສະແກນ QR ນີ້ ຕອນເຂົ້າຊົ່ວໂມງຮຽນ'));
+  ov.appendChild(h('div', { class: 'cdhint' }, 'ໃຫ້ຫົວໜ້າຫ້ອງສະແກນ QR ນີ້ ຕອນເຂົ້າຊົ່ວໂມງຮຽນ', h('br'), h('small', { style: 'opacity:.7' }, 'ຖ້າ QR ເປັນຊ່ອງຂາວ/ສີກົງກັນຂ້າມ ໃຫ້ປິດ “ໂໝດມືດບັງຄັບ” ຂອງເບົາເຊີ')));
   ov.appendChild(h('button', { type: 'button', class: 'cdclose', onclick: close }, 'ປິດ'));
   ov.addEventListener('click', function(e){ if (e.target === ov) close(); });
   document.body.appendChild(ov);
@@ -845,7 +846,7 @@ function monthCard(){
   else rows.forEach(function(r){ card.appendChild(r); });
   card.appendChild(h('div', { class: 'lg' },
     h('span', null, h('i', { style: 'background:#22a05a' }), 'ມາ'), h('span', null, h('i', { style: 'background:#e5584b' }), 'ຂາດ'),
-    h('span', null, h('i', { style: 'background:#f2c200' }), 'ມາຊ້າ'), h('span', null, h('i', { style: 'background:#3b6fd8' }), 'ລາ'), h('span', null, h('i', { style: 'background:#8b5cf6' }), 'ອາຈານບໍ່ຂຶ້ນສອນ'), h('span', null, h('i', { style: 'background:#dfe5f1' }), 'ຍັງບໍ່ເຖິງ')));
+    h('span', null, h('i', { style: 'background:#f2c200' }), 'ມາຊ້າ'), h('span', null, h('i', { style: 'background:#3b6fd8' }), 'ລາ'), h('span', null, h('i', { style: 'background:#8b5cf6' }), 'ອາຈານບໍ່ຂຶ້ນສອນ'), h('span', null, h('i', { style: 'background:#dfe5f1' }), 'ຍັງບໍ່ຮອດຊົ່ວໂມງຮຽນ')));
   card.appendChild(h('div', { class: 'muted', style: 'font-size:12px;margin-top:8px' }, 'ເລກ ຂາດ/ທັງເດືອນ ນັບຕາມຕາລາງ-ວຽກບ້ານຮຽນ · ຊົ່ວໂມງຮຽນທີ່ລາອະນຸມັດ ແລະ ຊົ່ວໂມງຮຽນທີ່ອາຈານງົດສອນ ບໍ່ນັບເປັນການຂາດ'));
   return card;
 }
@@ -1200,7 +1201,7 @@ function hwView(){
 
 // ---------- ຮຽນ (ຕາລາງ · ວຽກບ້ານ · ການມາຮຽນ) ----------
 var PSTAT = { present: ['ມາຮຽນ ✓', 'p-ok'], late: ['ມາຊ້າ ⏰', 'p-late'], absent: ['ຂາດ', 'p-bad'], leave: ['ລາ', 'p-lv'], cancel: ['ອາຈານບໍ່ຂື້ນສອນ', 'p-cancel'],
-  none: ['ບໍ່ມີການສະແກນ', 'p-cancel'], open: ['ເປີດສະແກນຢູ່', 'p-wait'], upcoming: ['ຍັງບໍ່ເຖິງ', 'p-lv'] };
+  none: ['ບໍ່ມີການສະແກນ', 'p-cancel'], open: ['ເປີດສະແກນຢູ່', 'p-wait'], upcoming: ['ຍັງບໍ່ຮອດຊົ່ວໂມງຮຽນ', 'p-lv'] };
 function periodPill(st, isToday){
   var l = PSTAT[st]; if (!l) return null;
   if (st === 'present' && isToday) l = ['ສະແກນແລ້ວ ✓', 'p-ok'];
@@ -1348,7 +1349,7 @@ function viewLeave(){
 }
 
 
-// ຍົກເລີກຄຳຂໍລາຂອງຕົນເອງ (ລໍຖ້າພິຈາລະນາ ຫຼື ອະນຸມັດແລ້ວແຕ່ຍັງບໍ່ເຖິງວັນລາ) — ລຶບອອກຈາກລາຍການທັນທີ
+// ຍົກເລີກຄຳຂໍລາຂອງຕົນເອງ (ລໍຖ້າພິຈາລະນາ ຫຼື ອະນຸມັດແລ້ວແຕ່ຍັງບໍ່ຮອດຊົ່ວໂມງຮຽນວັນລາ) — ລຶບອອກຈາກລາຍການທັນທີ
 function cancelLeave(l){
   var msg = l.status === 'approved' ? 'ຄຳຂໍລານີ້ອະນຸມັດແລ້ວ ຍົກເລີກຈະເຮັດໃຫ້ວັນນັ້ນນັບເປັນການຂາດຮຽນຕາມປົກກະຕິ ຍົກເລີກບໍ?' : 'ຍົກເລີກຄຳຂໍລານີ້ບໍ?';
   if (!window.confirm(msg)) return;
