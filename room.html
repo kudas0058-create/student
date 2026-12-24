@@ -561,13 +561,13 @@ function renderLogin(msg){
   S.me = null;
   renderNav();
   clearApp();
-  var code = h('input', { id: 'l-code', type: 'text', inputmode: 'numeric', autocomplete: 'username', value: S.code || load('sCode') });
+  var code = h('input', { id: 'l-code', type: 'text', inputmode: 'text', autocapitalize: 'characters', autocorrect: 'off', spellcheck: 'false', placeholder: 'ເຊັ່ນ 155N0646/26', autocomplete: 'username', value: S.code || load('sCode') });
   var pass = h('input', { id: 'l-pass', type: 'password', inputmode: 'numeric', autocomplete: 'current-password' });
   var err = h('div', { class: 'err', role: 'alert' }, msg || '');
   var btn = h('button', { class: 'btn', type: 'submit' }, 'ເຂົ້າສູ່ລະບົບ');
   var form = h('form', { onsubmit: function(ev){
     ev.preventDefault();
-    var c = code.value.trim(), p = pass.value.trim();
+    var c = code.value.replace(/\s+/g, '').toUpperCase(), p = pass.value.trim();
     if (!c || !p){ err.textContent = 'ກະລຸນາຕື່ມໃຫ້ຄົບທັງ 2 ຊ່ອງ'; return; }
     btn.disabled = true; err.textContent = 'ກຳລັງກວດສອບ...';
     S.code = c; S.pass = p;
