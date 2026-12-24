@@ -234,6 +234,7 @@
   button.cdbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;cursor:pointer;color:var(--tx);background:var(--sf);border-radius:22px;padding:12px 14px;margin-bottom:14px;box-shadow:0 2px 14px rgba(15,23,42,.07);border:1px solid rgba(226,232,240,.7)}
   .cdbtn .cdi{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
   .cdbtn b{display:block;font-size:17px}.cdbtn small{color:#64748b;font-size:12.5px}
+  .pwbox{background:var(--sf);color:var(--tx);border-radius:24px;padding:20px}
   .credit{text-align:center;font-size:12px;color:#94a3b8;margin:22px 8px 6px;line-height:1.6}
 </style>
 </head>
@@ -468,6 +469,61 @@ function cardButton(){
   return h('button', { type: 'button', class: 'cdbtn', id: 'cardBtn', onclick: openCard }, i, h('div', null, h('b', null, 'ບັດສະແກນ'), h('small', null, 'ແຕະເພື່ອສະແດງ QR ແລ້ວສະແກນໄດ້ເລີຍ')));
 }
 
+
+// ---- ລືມລະຫັດຜ່ານ / ປ່ຽນລະຫັດຜ່ານ ----
+function sheetOv(title, bodyNodes){
+  var ov = h('div', { class: 'cdov', role: 'dialog' });
+  var box = h('div', { class: 'cdw pwbox' }, h('div', { class: 'b', style: 'font-size:18px;margin-bottom:10px' }, title));
+  bodyNodes.forEach(function(n){ box.appendChild(n); });
+  ov.appendChild(box);
+  ov.addEventListener('click', function(e){ if (e.target === ov) ov.remove(); });
+  document.body.appendChild(ov);
+  return ov;
+}
+function openForgot(prefill, passInput){
+  var id = h('input', { type: 'text', autocapitalize: 'characters', autocorrect: 'off', spellcheck: 'false', placeholder: 'ເຊັ່ນ 155N0646/26', value: String(prefill || '').toUpperCase() });
+  var out = h('div', { id: 'fgOut', style: 'min-height:20px;margin-top:8px' });
+  var go = h('button', { type: 'button', class: 'btn' }, 'ຂໍລະຫັດຜ່ານ');
+  var close = h('button', { type: 'button', class: 'btn light', style: 'margin-top:8px' }, 'ປິດ');
+  var ov = sheetOv('ລືມລະຫັດຜ່ານ', [h('label', { class: 'field' }, h('span', null, 'ID ຂອງທ່ານ'), id), go, out, close]);
+  close.onclick = function(){ ov.remove(); };
+  go.onclick = function(){
+    var c = id.value.replace(/\s+/g, '').toUpperCase(); if (!c){ out.textContent = 'ກະລຸນາໃສ່ ID'; return; }
+    go.disabled = true; out.textContent = 'ກຳລັງກວດສອບ...'; out.className = 'muted sm';
+    call({ api: 'passRecover', code: c }).then(function(r){
+      go.disabled = false; out.innerHTML = ''; out.className = '';
+      if (r.status === 'ok'){
+        out.appendChild(h('div', { class: 'sm muted' }, 'ສະບາຍດີ ' + r.name + ' ລະຫັດຜ່ານຂອງທ່ານຄື'));
+        out.appendChild(h('div', { style: 'font-size:34px;font-weight:800;letter-spacing:3px;text-align:center;margin:8px 0;color:var(--ac)' }, r.pass));
+        out.appendChild(h('button', { type: 'button', class: 'btn', onclick: function(){ var ci = document.getElementById('l-code'); if (ci) ci.value = c; if (passInput) passInput.value = r.pass; ov.remove(); } }, 'ໃຊ້ລະຫັດນີ້ເຂົ້າສູ່ລະບົບ'));
+        out.appendChild(h('div', { class: 'sm muted', style: 'margin-top:8px' }, 'ແນະນຳ: ເຂົ້າແລ້ວໄປ ເມນູໂປຣໄຟລ໌ → ປ່ຽນລະຫັດຜ່ານ ເປັນລະຫັດທີ່ທ່ານຈື່ງ່າຍ'));
+      } else {
+        var m = { notfound: 'ບໍ່ພົບ ID ນີ້ ກວດຕົວອັກສອນອີກຄັ້ງ', denied: 'ID ນີ້ຂໍຜ່ານແອັບບໍ່ໄດ້ ໃຫ້ຖາມຜູ້ເບິ່ງແຍງລະບົບ', nopass: 'ID ນີ້ຍັງບໍ່ມີລະຫັດຜ່ານ ໃຫ້ແຈ້ງຫົວໜ້າຫ້ອງ', locked: 'ຂໍຫຼາຍເກີນໄປ ກະລຸນາລອງໃໝ່ອີກ 10 ນາທີ', off: 'ຫ້ອງນີ້ປິດການຂໍລະຫັດຜ່ານໃນແອັບ ໃຫ້ຖາມຫົວໜ້າຫ້ອງ' }[r.status];
+        out.appendChild(h('div', { class: 'err' }, m || 'ຂໍບໍ່ສຳເລັດ ລອງໃໝ່'));
+      }
+    }).catch(function(){ go.disabled = false; out.innerHTML = ''; out.appendChild(h('div', { class: 'err' }, netMessage())); });
+  };
+}
+function openChangePass(){
+  var oldp = h('input', { type: 'password', inputmode: 'numeric', autocomplete: 'current-password' });
+  var newp = h('input', { type: 'password', autocomplete: 'new-password', placeholder: '4-20 ຕົວ ບໍ່ມີຊ່ອງວ່າງ' });
+  var out = h('div', { style: 'min-height:20px;margin-top:6px' });
+  var go = h('button', { type: 'button', class: 'btn' }, 'ບັນທຶກລະຫັດໃໝ່');
+  var close = h('button', { type: 'button', class: 'btn light', style: 'margin-top:8px' }, 'ປິດ');
+  var ov = sheetOv('ປ່ຽນລະຫັດຜ່ານ', [h('label', { class: 'field' }, h('span', null, 'ລະຫັດຜ່ານປັດຈຸບັນ'), oldp), h('label', { class: 'field' }, h('span', null, 'ລະຫັດຜ່ານໃໝ່'), newp), go, out, close]);
+  close.onclick = function(){ ov.remove(); };
+  go.onclick = function(){
+    var o = oldp.value.trim(), n = newp.value.trim();
+    if (!o || !n){ out.innerHTML = ''; out.appendChild(h('div', { class: 'err' }, 'ກະລຸນາຕື່ມໃຫ້ຄົບ')); return; }
+    go.disabled = true; out.textContent = 'ກຳລັງບັນທຶກ...';
+    call({ api: 'passChange', code: S.code, pass: o, npass: n }).then(function(r){
+      go.disabled = false; out.innerHTML = '';
+      if (r.status === 'ok'){ S.pass = n; save('sPass', n); out.appendChild(h('div', { class: 'flash' }, '✓ ປ່ຽນລະຫັດຜ່ານແລ້ວ')); setTimeout(function(){ ov.remove(); }, 1200); }
+      else out.appendChild(h('div', { class: 'err' }, r.status === 'badnew' ? 'ລະຫັດໃໝ່ຕ້ອງ 4-20 ຕົວ ແລະບໍ່ມີຊ່ອງວ່າງ' : r.status === 'badlogin' ? 'ລະຫັດປັດຈຸບັນບໍ່ຖືກຕ້ອງ' : r.status === 'locked' ? 'ໃສ່ຜິດຫຼາຍເກີນໄປ ລອງໃໝ່ອີກ 10 ນາທີ' : 'ບັນທຶກບໍ່ສຳເລັດ'));
+    }).catch(function(){ go.disabled = false; out.innerHTML = ''; out.appendChild(h('div', { class: 'err' }, netMessage())); });
+  };
+}
+
 var THEMES = [['blue', '#2563eb'], ['emerald', '#059669'], ['violet', '#7c3aed'], ['rose', '#e11d48']];
 function curTheme(){ try { return localStorage.getItem('ui_theme') || 'blue'; } catch (e) { return 'blue'; } }
 function setTheme(t){
@@ -579,7 +635,8 @@ function renderLogin(msg){
   app.appendChild(h('div', null,
     h('h1', { class: 'ttl' }, 'ແອັບນັກຮຽນ'),
     h('div', { class: 'glass' }, form),
-    h('div', { class: 'note' }, 'ເບິ່ງການມາຮຽນ ແລະ ຂໍລາໄດ້ທີ່ນີ້', h('br'), 'ຖ້າລືມລະຫັດຜ່ານ ໃຫ້ຖາມຄະນະຫ້ອງ')));
+    h('div', { class: 'note' }, 'ເບິ່ງການມາຮຽນ ແລະ ຂໍລາໄດ້ທີ່ນີ້', h('br'),
+      h('button', { type: 'button', class: 'link', id: 'forgot', onclick: function(){ openForgot(code.value, pass); } }, 'ລືມລະຫັດຜ່ານ? ກົດທີ່ນີ້'))));
 }
 
 function loginMessage(r){
@@ -729,6 +786,7 @@ function pageHead(title, sub){
         return r;
       })(),
       h('button', { type: 'button', class: 'mi', role: 'menuitem', onclick: function(){ setDark(!isDark()); render(); } }, isDark() ? '☀️ ໂໝດສະຫວ່າງ' : '🌙 ໂໝດມືດ'),
+      h('button', { type: 'button', class: 'mi', role: 'menuitem', onclick: function(){ S.menu = false; render(); openChangePass(); } }, '🔑 ປ່ຽນລະຫັດຜ່ານ'),
       h('button', { type: 'button', class: 'mi', role: 'menuitem', onclick: function(){ S.menu = false; refresh(); } }, '🔄 ໂຫຼດຂໍ້ມູນໃໝ່'),
       h('button', { type: 'button', class: 'mi', role: 'menuitem', onclick: function(){ S.menu = false; logout(); } }, '⚙️ ອອກຈາກລະບົບ')));
   }
@@ -787,7 +845,7 @@ function monthCard(){
   else rows.forEach(function(r){ card.appendChild(r); });
   card.appendChild(h('div', { class: 'lg' },
     h('span', null, h('i', { style: 'background:#22a05a' }), 'ມາ'), h('span', null, h('i', { style: 'background:#e5584b' }), 'ຂາດ'),
-    h('span', null, h('i', { style: 'background:#f2c200' }), 'ມາຊ້າ'), h('span', null, h('i', { style: 'background:#3b6fd8' }), 'ລາ'), h('span', null, h('i', { style: 'background:#8b5cf6' }), 'ອາຈານບໍ່ຂຶ້ນສອນ'), h('span', null, h('i', { style: 'background:#dfe5f1' }), 'ຍັງບໍ່ຮອດຊົ່ວໂມງຮຽນ')));
+    h('span', null, h('i', { style: 'background:#f2c200' }), 'ມາຊ້າ'), h('span', null, h('i', { style: 'background:#3b6fd8' }), 'ລາ'), h('span', null, h('i', { style: 'background:#8b5cf6' }), 'ອາຈານບໍ່ຂຶ້ນສອນ'), h('span', null, h('i', { style: 'background:#dfe5f1' }), 'ຍັງບໍ່ເຖິງ')));
   card.appendChild(h('div', { class: 'muted', style: 'font-size:12px;margin-top:8px' }, 'ເລກ ຂາດ/ທັງເດືອນ ນັບຕາມຕາລາງ-ວຽກບ້ານຮຽນ · ຊົ່ວໂມງຮຽນທີ່ລາອະນຸມັດ ແລະ ຊົ່ວໂມງຮຽນທີ່ອາຈານງົດສອນ ບໍ່ນັບເປັນການຂາດ'));
   return card;
 }
@@ -1142,7 +1200,7 @@ function hwView(){
 
 // ---------- ຮຽນ (ຕາລາງ · ວຽກບ້ານ · ການມາຮຽນ) ----------
 var PSTAT = { present: ['ມາຮຽນ ✓', 'p-ok'], late: ['ມາຊ້າ ⏰', 'p-late'], absent: ['ຂາດ', 'p-bad'], leave: ['ລາ', 'p-lv'], cancel: ['ອາຈານບໍ່ຂື້ນສອນ', 'p-cancel'],
-  none: ['ບໍ່ມີການສະແກນ', 'p-cancel'], open: ['ເປີດສະແກນຢູ່', 'p-wait'], upcoming: ['ຍັງບໍ່ຮອດຊົ່ວໂມງຮຽນ', 'p-lv'] };
+  none: ['ບໍ່ມີການສະແກນ', 'p-cancel'], open: ['ເປີດສະແກນຢູ່', 'p-wait'], upcoming: ['ຍັງບໍ່ເຖິງ', 'p-lv'] };
 function periodPill(st, isToday){
   var l = PSTAT[st]; if (!l) return null;
   if (st === 'present' && isToday) l = ['ສະແກນແລ້ວ ✓', 'p-ok'];
@@ -1290,7 +1348,7 @@ function viewLeave(){
 }
 
 
-// ຍົກເລີກຄຳຂໍລາຂອງຕົນເອງ (ລໍຖ້າພິຈາລະນາ ຫຼື ອະນຸມັດແລ້ວແຕ່ຍັງບໍ່ຮອດຊົ່ວໂມງຮຽນວັນລາ) — ລຶບອອກຈາກລາຍການທັນທີ
+// ຍົກເລີກຄຳຂໍລາຂອງຕົນເອງ (ລໍຖ້າພິຈາລະນາ ຫຼື ອະນຸມັດແລ້ວແຕ່ຍັງບໍ່ເຖິງວັນລາ) — ລຶບອອກຈາກລາຍການທັນທີ
 function cancelLeave(l){
   var msg = l.status === 'approved' ? 'ຄຳຂໍລານີ້ອະນຸມັດແລ້ວ ຍົກເລີກຈະເຮັດໃຫ້ວັນນັ້ນນັບເປັນການຂາດຮຽນຕາມປົກກະຕິ ຍົກເລີກບໍ?' : 'ຍົກເລີກຄຳຂໍລານີ້ບໍ?';
   if (!window.confirm(msg)) return;
