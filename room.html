@@ -6,9 +6,11 @@
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eaf0fb">
-<title>ແອັບນັກສືກສາ</title>
+<title>ເຊັກຊື່ຫ້ອງຮຽນ · ນັກຮຽນ</title>
 <script>try{var _t=localStorage.getItem("ui_theme")||"",_d=localStorage.getItem("ui_dark")==="1";if(_t)document.documentElement.classList.add("t-"+_t);if(_d)document.documentElement.classList.add("dark")}catch(e){}</script>
 <style>
+  :where(button,input,select,textarea){color:#111}  /* ກັນຕົວໜັງສືຂາວເມື່ອມືຖືເປີດໂໝດມືດ (color-scheme) */
+  ::placeholder{color:#94a3b8;opacity:1}
   *{box-sizing:border-box}
   :root{--ac:#2563eb;--ac2:#1d4ed8;--acr:37,99,235;--bg:#f8fafc;--sf:#fff;--tx:#0f172a;--ln:#e2e8f0}
   html.t-emerald{--ac:#059669;--ac2:#047857;--acr:5,150,105}
@@ -245,11 +247,12 @@
 
 <script>
 // >>>>>> ວາງລິ້ງ /exec ຂອງ Apps Script ທີ່ນີ້ (ລິ້ງດຽວກັບທີ່ໃຊ້ໃນໜ້າສະແກນ) <<<<<<
-var API_URL = 'https://script.google.com/macros/s/AKfycbyzNU6LE5y_EvAE742CITsHJPuYEYCPZKedQpX1V7q5LodGthuVbd0T14f0BnDXXIBHhg/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbxEbyW7yRU-6U50RUPZxhlPDP5IaQFQnUlvnLe1xoaK1w8Pg6kkF-Kmh0uClwgLGMsRpQ/exec';
 // ຫຼາຍຫ້ອງ: ລິ້ງທີ່ມີ ?room=ລະຫັດ ຈະໃຊ້ລະບົບສູນກາງ ສ່ວນລິ້ງທີ່ບໍ່ມີ ?room ຈະໃຊ້ຫ້ອງເດີມ (API_URL ຂ້າງເທິງ)
 var CENTRAL_URL = 'https://script.google.com/macros/s/AKfycbxEbyW7yRU-6U50RUPZxhlPDP5IaQFQnUlvnLe1xoaK1w8Pg6kkF-Kmh0uClwgLGMsRpQ/exec';
 var ROOM = (function(){ try { return String(new URLSearchParams(location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); } catch (e) { return ''; } })();
-if (ROOM) API_URL = CENTRAL_URL;
+API_URL = CENTRAL_URL;
+if (!ROOM) { document.documentElement.innerHTML = "<meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>\u0ec0\u0e8a\u0eb1\u0e81\u0e8a\u0eb7\u0ec8\u0eab\u0ec9\u0ead\u0e87\u0eae\u0ebd\u0e99</title><body style=\"font-family:'Noto Sans Lao',system-ui,sans-serif;background:#f4f7fc;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px\"><div style=\"max-width:360px;background:#fff;border-radius:24px;padding:28px;box-shadow:0 8px 30px rgba(15,23,42,.1);text-align:center;line-height:1.7\"><div style=\"font-size:42px\">\ud83d\udd17</div><h2 style=\"margin:8px 0\">\u0e9a\u0ecd\u0ec8\u0e9e\u0ebb\u0e9a\u0ea5\u0eb0\u0eab\u0eb1\u0e94\u0eab\u0ec9\u0ead\u0e87</h2><p style=\"color:#64748b\">\u0e81\u0eb0\u0ea5\u0eb8\u0e99\u0eb2\u0ec0\u0e9b\u0eb5\u0e94\u0e9c\u0ec8\u0eb2\u0e99\u0ea5\u0eb4\u0ec9\u0e87\u0e97\u0eb5\u0ec8\u0eab\u0ebb\u0ea7\u0edc\u0ec9\u0eb2\u0eab\u0ec9\u0ead\u0e87\u0eaa\u0ebb\u0ec8\u0e87\u0ec3\u0eab\u0ec9 (\u0ea1\u0eb5 <b>?room=\u2026</b> \u0e95\u0ecd\u0ec8\u0e97\u0ec9\u0eb2\u0e8d). \u0e96\u0ec9\u0eb2\u0e8d\u0eb1\u0e87\u0e9a\u0ecd\u0ec8\u0ea1\u0eb5\u0eab\u0ec9\u0ead\u0e87 \u0ec3\u0eab\u0ec9\u0eab\u0ebb\u0ea7\u0edc\u0ec9\u0eb2\u0eab\u0ec9\u0ead\u0e87\u0ea5\u0ebb\u0e87\u0e97\u0eb0\u0e9a\u0ebd\u0e99\u0e81\u0ec8\u0ead\u0e99.</p></div></body>"; throw new Error('no room'); }
 var SP = ROOM ? 'r' + ROOM + '_' : '';
 
 var LAO_MONTHS = ['ມັງກອນ','ກຸມພາ','ມີນາ','ເມສາ','ພຶດສະພາ','ມິຖຸນາ','ກໍລະກົດ','ສິງຫາ','ກັນຍາ','ຕຸລາ','ພະຈິກ','ທັນວາ'];
@@ -846,7 +849,7 @@ function monthCard(){
   else rows.forEach(function(r){ card.appendChild(r); });
   card.appendChild(h('div', { class: 'lg' },
     h('span', null, h('i', { style: 'background:#22a05a' }), 'ມາ'), h('span', null, h('i', { style: 'background:#e5584b' }), 'ຂາດ'),
-    h('span', null, h('i', { style: 'background:#f2c200' }), 'ມາຊ້າ'), h('span', null, h('i', { style: 'background:#3b6fd8' }), 'ລາ'), h('span', null, h('i', { style: 'background:#8b5cf6' }), 'ອາຈານບໍ່ຂຶ້ນສອນ'), h('span', null, h('i', { style: 'background:#dfe5f1' }), 'ຍັງບໍ່ຮອດຊົ່ວໂມງຮຽນ')));
+    h('span', null, h('i', { style: 'background:#f2c200' }), 'ມາຊ້າ'), h('span', null, h('i', { style: 'background:#3b6fd8' }), 'ລາ'), h('span', null, h('i', { style: 'background:#8b5cf6' }), 'ອາຈານບໍ່ຂຶ້ນສອນ'), h('span', null, h('i', { style: 'background:#dfe5f1' }), 'ຍັງບໍ່ເຖິງ')));
   card.appendChild(h('div', { class: 'muted', style: 'font-size:12px;margin-top:8px' }, 'ເລກ ຂາດ/ທັງເດືອນ ນັບຕາມຕາລາງ-ວຽກບ້ານຮຽນ · ຊົ່ວໂມງຮຽນທີ່ລາອະນຸມັດ ແລະ ຊົ່ວໂມງຮຽນທີ່ອາຈານງົດສອນ ບໍ່ນັບເປັນການຂາດ'));
   return card;
 }
@@ -1201,7 +1204,7 @@ function hwView(){
 
 // ---------- ຮຽນ (ຕາລາງ · ວຽກບ້ານ · ການມາຮຽນ) ----------
 var PSTAT = { present: ['ມາຮຽນ ✓', 'p-ok'], late: ['ມາຊ້າ ⏰', 'p-late'], absent: ['ຂາດ', 'p-bad'], leave: ['ລາ', 'p-lv'], cancel: ['ອາຈານບໍ່ຂື້ນສອນ', 'p-cancel'],
-  none: ['ບໍ່ມີການສະແກນ', 'p-cancel'], open: ['ເປີດສະແກນຢູ່', 'p-wait'], upcoming: ['ຍັງບໍ່ຮອດຊົ່ວໂມງຮຽນ', 'p-lv'] };
+  none: ['ບໍ່ມີການສະແກນ', 'p-cancel'], open: ['ເປີດສະແກນຢູ່', 'p-wait'], upcoming: ['ຍັງບໍ່ເຖິງ', 'p-lv'] };
 function periodPill(st, isToday){
   var l = PSTAT[st]; if (!l) return null;
   if (st === 'present' && isToday) l = ['ສະແກນແລ້ວ ✓', 'p-ok'];
@@ -1349,7 +1352,7 @@ function viewLeave(){
 }
 
 
-// ຍົກເລີກຄຳຂໍລາຂອງຕົນເອງ (ລໍຖ້າພິຈາລະນາ ຫຼື ອະນຸມັດແລ້ວແຕ່ຍັງບໍ່ຮອດຊົ່ວໂມງຮຽນວັນລາ) — ລຶບອອກຈາກລາຍການທັນທີ
+// ຍົກເລີກຄຳຂໍລາຂອງຕົນເອງ (ລໍຖ້າພິຈາລະນາ ຫຼື ອະນຸມັດແລ້ວແຕ່ຍັງບໍ່ເຖິງວັນລາ) — ລຶບອອກຈາກລາຍການທັນທີ
 function cancelLeave(l){
   var msg = l.status === 'approved' ? 'ຄຳຂໍລານີ້ອະນຸມັດແລ້ວ ຍົກເລີກຈະເຮັດໃຫ້ວັນນັ້ນນັບເປັນການຂາດຮຽນຕາມປົກກະຕິ ຍົກເລີກບໍ?' : 'ຍົກເລີກຄຳຂໍລານີ້ບໍ?';
   if (!window.confirm(msg)) return;
