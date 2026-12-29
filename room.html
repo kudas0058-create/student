@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eaf0fb">
-<title>ເຊັກຊື່ຫ້ອງຮຽນ · ນັກຮຽນ</title>
+<title>ແອັບນັກສືກສາ</title>
 <script>try{var _t=localStorage.getItem("ui_theme")||"",_d=localStorage.getItem("ui_dark")==="1";if(_t)document.documentElement.classList.add("t-"+_t);if(_d)document.documentElement.classList.add("dark")}catch(e){}</script>
 <style>
   :where(button,input,select,textarea){color:#111}  /* ກັນຕົວໜັງສືຂາວເມື່ອມືຖືເປີດໂໝດມືດ (color-scheme) */
@@ -247,12 +247,10 @@
 
 <script>
 // >>>>>> ວາງລິ້ງ /exec ຂອງ Apps Script ທີ່ນີ້ (ລິ້ງດຽວກັບທີ່ໃຊ້ໃນໜ້າສະແກນ) <<<<<<
-var API_URL = 'https://script.google.com/macros/s/AKfycbxEbyW7yRU-6U50RUPZxhlPDP5IaQFQnUlvnLe1xoaK1w8Pg6kkF-Kmh0uClwgLGMsRpQ/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbyzNU6LE5y_EvAE742CITsHJPuYEYCPZKedQpX1V7q5LodGthuVbd0T14f0BnDXXIBHhg/exec';
 // ຫຼາຍຫ້ອງ: ລິ້ງທີ່ມີ ?room=ລະຫັດ ຈະໃຊ້ລະບົບສູນກາງ ສ່ວນລິ້ງທີ່ບໍ່ມີ ?room ຈະໃຊ້ຫ້ອງເດີມ (API_URL ຂ້າງເທິງ)
-var CENTRAL_URL = 'https://script.google.com/macros/s/AKfycbxEbyW7yRU-6U50RUPZxhlPDP5IaQFQnUlvnLe1xoaK1w8Pg6kkF-Kmh0uClwgLGMsRpQ/exec';
-var ROOM = (function(){ try { return String(new URLSearchParams(location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); } catch (e) { return ''; } })();
-API_URL = CENTRAL_URL;
-if (!ROOM) { document.documentElement.innerHTML = "<meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>\u0ec0\u0e8a\u0eb1\u0e81\u0e8a\u0eb7\u0ec8\u0eab\u0ec9\u0ead\u0e87\u0eae\u0ebd\u0e99</title><body style=\"font-family:'Noto Sans Lao',system-ui,sans-serif;background:#f4f7fc;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px\"><div style=\"max-width:360px;background:#fff;border-radius:24px;padding:28px;box-shadow:0 8px 30px rgba(15,23,42,.1);text-align:center;line-height:1.7\"><div style=\"font-size:42px\">\ud83d\udd17</div><h2 style=\"margin:8px 0\">\u0e9a\u0ecd\u0ec8\u0e9e\u0ebb\u0e9a\u0ea5\u0eb0\u0eab\u0eb1\u0e94\u0eab\u0ec9\u0ead\u0e87</h2><p style=\"color:#64748b\">\u0e81\u0eb0\u0ea5\u0eb8\u0e99\u0eb2\u0ec0\u0e9b\u0eb5\u0e94\u0e9c\u0ec8\u0eb2\u0e99\u0ea5\u0eb4\u0ec9\u0e87\u0e97\u0eb5\u0ec8\u0eab\u0ebb\u0ea7\u0edc\u0ec9\u0eb2\u0eab\u0ec9\u0ead\u0e87\u0eaa\u0ebb\u0ec8\u0e87\u0ec3\u0eab\u0ec9 (\u0ea1\u0eb5 <b>?room=\u2026</b> \u0e95\u0ecd\u0ec8\u0e97\u0ec9\u0eb2\u0e8d). \u0e96\u0ec9\u0eb2\u0e8d\u0eb1\u0e87\u0e9a\u0ecd\u0ec8\u0ea1\u0eb5\u0eab\u0ec9\u0ead\u0e87 \u0ec3\u0eab\u0ec9\u0eab\u0ebb\u0ea7\u0edc\u0ec9\u0eb2\u0eab\u0ec9\u0ead\u0e87\u0ea5\u0ebb\u0e87\u0e97\u0eb0\u0e9a\u0ebd\u0e99\u0e81\u0ec8\u0ead\u0e99.</p></div></body>"; throw new Error('no room'); }
+var CENTRAL_URL = '';
+var ROOM = '';   // ສະບັບສ່ວນຕົວ: ບໍ່ໃຊ້ ?room
 var SP = ROOM ? 'r' + ROOM + '_' : '';
 
 var LAO_MONTHS = ['ມັງກອນ','ກຸມພາ','ມີນາ','ເມສາ','ພຶດສະພາ','ມິຖຸນາ','ກໍລະກົດ','ສິງຫາ','ກັນຍາ','ຕຸລາ','ພະຈິກ','ທັນວາ'];
@@ -454,6 +452,87 @@ var CD_CSS = '.cdbox{color-scheme:only light;forced-color-adjust:none;position:r
  '.cdsvg{width:100%;aspect-ratio:1/1;line-height:0}' +
  '.cdt{margin-top:8%;text-shadow:0 1px 3px rgba(0,0,0,.45)}.cdt b{display:block;font-size:clamp(12px,4.2vw,18px);white-space:nowrap}.cdt span{display:block;font-size:clamp(11px,3.6vw,15px);opacity:.92;letter-spacing:1px}';
 (function(){ var st = document.createElement('style'); st.textContent = CD_CSS; document.head.appendChild(st); })();
+// ---- ເອັບເຟັກລະດູການ (ປີໃໝ່ ແລະ ອື່ນໆ) ຕັ້ງຄ່າໄດ້ຈາກແອັບຫົວໜ້າຫ້ອງ ----
+var FX_DEF = { on: 0, title: 'ສຸກສັນວັນປີໃໝ່', big: '2027', sub: 'ຂໍໃຫ້ມີສຸຂະພາບແຂງແຮງ ຮຽນເກັ່ງ ແລະ ສຳເລັດທຸກເປົ້າໝາຍ', g1: '#101a4a', g2: '#243b9a', accent: '#f5c451', from: '2026-12-29', to: '2027-01-03', fw: 1, cf: 1, st: 1, sn: 0, freq: 'day', v: 0 };
+var FX_TPL = [
+  { name: 'ປີໃໝ່ 2027', title: 'ສຸກສັນວັນປີໃໝ່', big: '2027', sub: 'ຂໍໃຫ້ມີສຸຂະພາບແຂງແຮງ ຮຽນເກັ່ງ ແລະ ສຳເລັດທຸກເປົ້າໝາຍ', g1: '#101a4a', g2: '#243b9a', accent: '#f5c451', from: '2026-12-29', to: '2027-01-03', fw: 1, cf: 1, st: 1, sn: 0 },
+  { name: 'ປີໃໝ່ລາວ', title: 'ສຸກສັນວັນປີໃໝ່ລາວ', big: '2570', sub: 'ສຸກສັນວັນສົງການ ຂໍໃຫ້ມີຄວາມສຸກ ແລະ ໂຊກດີ', g1: '#0a4a56', g2: '#1b8a8f', accent: '#ffd166', from: '2027-04-13', to: '2027-04-16', fw: 0, cf: 1, st: 0, sn: 0 },
+  { name: 'ຈົບເທີມ', title: 'ຂອບໃຈທຸກຄົນ', big: 'ຈົບເທີມ', sub: 'ຂອບໃຈທີ່ຕັ້ງໃຈຮຽນ ແລະ ມາຮຽນຕົງເວລາ', g1: '#2b1b5a', g2: '#6b3fa0', accent: '#ffb3c6', from: '2027-02-01', to: '2027-02-02', fw: 1, cf: 1, st: 1, sn: 0 },
+  { name: 'ກຳນົດເອງ', title: 'ຫົວຂໍ້ຂອງທ່ານ', big: 'ຊື່ເຫດການ', sub: 'ຂຽນຄຳອວຍພອນຂອງທ່ານບ່ອນນີ້', g1: '#1f2937', g2: '#374151', accent: '#7dd3fc', from: '2027-01-01', to: '2027-01-01', fw: 0, cf: 1, st: 1, sn: 0 }
+];
+var FX_CSS = '.fxo{position:fixed;inset:0;z-index:99999;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;font-family:inherit;color-scheme:only light;forced-color-adjust:none}' +
+ '.fxo *{box-sizing:border-box}.fxo .fxc{position:relative;margin-top:max(12vh,60px);padding:0 28px;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:420px}' +
+ '.fxo .fg{font-size:15px;font-weight:600;color:rgba(255,255,255,.88)}.fxo h1{margin:0;font-size:28px;line-height:1.4;font-weight:800;color:#fff}' +
+ '.fxo .fb{font-size:clamp(56px,30vw,128px);line-height:1.1;font-weight:800;letter-spacing:2px;animation:fxglow 2.4s ease-in-out infinite}' +
+ '.fxo .fb.l{font-size:clamp(44px,17vw,70px)}' +
+ '.fxo .fd{display:inline-block;background:linear-gradient(180deg,#fff,var(--fa) 60%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxrise .9s cubic-bezier(.2,.8,.2,1) var(--d) backwards}' +
+ '.fxo p{margin:4px 0 0;font-size:16px;line-height:1.7;color:rgba(255,255,255,.9)}' +
+ '.fxo .fa{position:absolute;left:28px;right:28px;bottom:max(36px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:6px;max-width:420px;margin:0 auto}' +
+ '.fxo button{font-family:inherit;cursor:pointer}.fxo .fgo{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--fa);color:#1b1300;font-size:18px;font-weight:800}' +
+ '.fxo .fsk{min-height:44px;padding:0 18px;border:0;background:transparent;color:rgba(255,255,255,.9);font-size:15px;font-weight:600}' +
+ '.fxo .fbar{width:120px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}.fxo .fbar i{display:block;height:100%;background:var(--fa);transform-origin:left;animation:fxcd 6s linear forwards}' +
+ '.fxo .fcf{position:absolute;top:-24px;width:8px;height:14px;border-radius:2px;animation:fxfall var(--t) linear var(--dl) infinite}' +
+ '.fxo .fsn{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:fxsnow var(--t) linear var(--dl) infinite}' +
+ '.fxo .fbs{position:absolute;width:200px;height:200px;opacity:.5;animation:fxburst 3.2s ease-out var(--dl) infinite}' +
+ '.fxo .ftw{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:fxtw 2.6s ease-in-out var(--dl) infinite}' +
+ '.fxo .ff{animation:fxin .8s ease-out var(--d) backwards}' +
+ '@keyframes fxfall{from{transform:translate3d(0,-30px,0) rotate(0)}to{transform:translate3d(var(--sx),110vh,0) rotate(720deg)}}' +
+ '@keyframes fxsnow{from{transform:translate3d(0,-20px,0)}to{transform:translate3d(var(--sx),110vh,0)}}' +
+ '@keyframes fxburst{from{transform:scale(.25);opacity:0}25%{opacity:1}to{transform:scale(1.15);opacity:0}}' +
+ '@keyframes fxtw{from{opacity:.2}50%{opacity:1}to{opacity:.2}}' +
+ '@keyframes fxrise{from{transform:translateY(46px) scale(.8);opacity:0}to{transform:none;opacity:1}}' +
+ '@keyframes fxin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}' +
+ '@keyframes fxglow{from{filter:drop-shadow(0 0 6px rgba(255,255,255,.2))}50%{filter:drop-shadow(0 0 22px rgba(255,255,255,.55))}to{filter:drop-shadow(0 0 6px rgba(255,255,255,.2))}}' +
+ '@keyframes fxcd{from{transform:scaleX(1)}to{transform:scaleX(0)}}' +
+ '@media (prefers-reduced-motion: reduce){.fxo *{animation:none !important}.fxo .fcf,.fxo .fsn{display:none}}';
+(function(){ var st = document.createElement('style'); st.textContent = FX_CSS; document.head.appendChild(st); })();
+function fxOk(c){ return /^#[0-9a-fA-F]{6}$/.test(String(c || '')); }
+function fxShow(cfg, name, done, opts){
+  opts = opts || {};
+  var c = {}; Object.keys(FX_DEF).forEach(function(k){ c[k] = (cfg && cfg[k] != null && cfg[k] !== '') ? cfg[k] : FX_DEF[k]; });
+  if (!fxOk(c.g1)) c.g1 = FX_DEF.g1; if (!fxOk(c.g2)) c.g2 = FX_DEF.g2; if (!fxOk(c.accent)) c.accent = FX_DEF.accent;
+  var o = document.createElement('div'); o.className = 'fxo'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', String(c.title));
+  o.style.background = 'linear-gradient(180deg,' + c.g1 + ',' + c.g2 + ')'; o.style.setProperty('--fa', c.accent);
+  function div(cls, st){ var d = document.createElement('div'); d.className = cls; if (st) d.style.cssText = st; return d; }
+  if (+c.st) [[40,60,0],[120,30,-1],[250,70,-.5],[340,40,-1.7],[310,330,-.9],[30,400,-2]].forEach(function(p){ o.appendChild(div('ftw', 'left:' + p[0] + 'px;top:' + p[1] + 'px;--dl:' + p[2] + 's')); });
+  if (+c.fw) [['-30px','60px','#fff',0],['calc(100% - 170px)','150px','#ff8fb1',-1.1],['35%','-10px','#7de2ff',-2.1]].forEach(function(p){
+    var b = div('fbs', 'left:' + p[0] + ';top:' + p[1] + ';--dl:' + p[3] + 's');
+    b.innerHTML = '<svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><circle cx="100" cy="100" r="50" fill="none" stroke="' + (p[2] === '#fff' ? c.accent : p[2]) + '" stroke-width="22" stroke-dasharray="4 15.7"/><circle cx="100" cy="100" r="84" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/></svg>';
+    o.appendChild(b);
+  });
+  var cols = [c.accent, '#ff8fb1', '#7de2ff', '#ffffff'];
+  if (+c.cf) for (var i = 0; i < 16; i++){ var f = div('fcf', 'left:' + (4 + i * 6) + '%;background:' + cols[i % 4] + ';--t:' + (5 + (i * 7 % 30) / 10) + 's;--dl:-' + ((i * 13 % 50) / 10) + 's;--sx:' + ((i % 2 ? 1 : -1) * (14 + i * 7 % 20)) + 'px'); o.appendChild(f); }
+  if (+c.sn) for (var j = 0; j < 22; j++){ var s = 3 + j % 4 * 2; o.appendChild(div('fsn', 'left:' + (j * 4.6) + '%;width:' + s + 'px;height:' + s + 'px;--t:' + (7 + j % 5) + 's;--dl:-' + (j * 0.7 % 8) + 's;--sx:' + ((j % 2 ? 1 : -1) * 18) + 'px')); }
+  var ct = div('fxc');
+  if (name){ var g = div('fg ff', '--d:.1s'); g.textContent = 'ສະບາຍດີ, ' + name; ct.appendChild(g); }
+  var h = document.createElement('h1'); h.className = 'ff'; h.style.setProperty('--d', '.25s'); h.textContent = String(c.title); ct.appendChild(h);
+  var big = String(c.big), bd = div('fb' + (big.length > 5 ? ' l' : ''));
+  if (big.length <= 5) big.split('').forEach(function(ch, k){ var sp = document.createElement('span'); sp.className = 'fd'; sp.style.setProperty('--d', (0.3 + k * 0.15) + 's'); sp.textContent = ch; bd.appendChild(sp); });
+  else { var sp = document.createElement('span'); sp.className = 'fd'; sp.style.setProperty('--d', '.3s'); sp.textContent = big; bd.appendChild(sp); }
+  ct.appendChild(bd);
+  var p = document.createElement('p'); p.className = 'ff'; p.style.setProperty('--d', '1s'); p.textContent = String(c.sub); ct.appendChild(p);
+  o.appendChild(ct);
+  var ac = div('fa'), fin = false, tm;
+  function close(){ if (fin) return; fin = true; clearTimeout(tm); if (o.parentNode) o.parentNode.removeChild(o); if (done) done(); }
+  var go = document.createElement('button'); go.type = 'button'; go.className = 'fgo'; go.textContent = opts.preview ? 'ປິດຕົວຢ່າງ' : 'ເຂົ້າສູ່ແອັບ'; go.onclick = close; ac.appendChild(go);
+  if (!opts.preview){ var sk = document.createElement('button'); sk.type = 'button'; sk.className = 'fsk'; sk.textContent = 'ຂ້າມ'; sk.onclick = close; ac.appendChild(sk); }
+  var bar = div('fbar'); bar.appendChild(document.createElement('i')); if (!opts.preview) ac.appendChild(bar);
+  o.appendChild(ac); document.body.appendChild(o);
+  if (!opts.preview) tm = setTimeout(close, 6000);
+  try { go.focus(); } catch (e) {}
+  return close;
+}
+function fxToday(){ var d = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+function fxDue(cfg){   // ຄວນສະແດງບໍ ຕາມວັນທີ + ຄວາມຖີ່
+  if (!cfg || !+cfg.on) return false;
+  var t = fxToday(); if (cfg.from && t < cfg.from) return false; if (cfg.to && t > cfg.to) return false;
+  var key = 'fx_seen', seen = ''; try { seen = localStorage.getItem(key) || ''; } catch (e) {}
+  var mark = cfg.v + ':' + (cfg.freq === 'once' ? 'x' : t);
+  if (cfg.freq === 'always') return true;
+  return seen !== mark;
+}
+function fxMark(cfg){ try { localStorage.setItem('fx_seen', cfg.v + ':' + (cfg.freq === 'once' ? 'x' : fxToday())); } catch (e) {} }
+
 
 
 var wakeLock = null;
@@ -652,12 +731,26 @@ function netMessage(e){
   return 'ເຊື່ອມຕໍ່ບໍ່ໄດ້ ກວດອິນເຕີເນັດແລ້ວລອງໃໝ່';
 }
 
+// ---- ໜ້າຈໍປີໃໝ່/ເທດສະການ ຫຼັງເຂົ້າສູ່ລະບົບ (ຫົວໜ້າຫ້ອງຕັ້ງຄ່າໄດ້) ----
+function fxCheck(me){
+  var force = /[?&]fx=1/.test(location.search);
+  call({ api: 'fxGet' }).then(function(r){
+    if (r.status !== 'ok' || !r.cfg) return;
+    var c = r.cfg;
+    if (force){ c = Object.assign({}, c, { on: 1, from: '', to: '', freq: 'always' }); }
+    if (!fxDue(c)) return;
+    fxMark(c);
+    fxShow(c, me && me.name ? me.name : '');
+  }).catch(function(){});
+}
+
 // ໂຫຼດຂໍ້ມູນຂອງຂ້ອຍ. onFail(msg) ໃຊ້ຕອນເຂົ້າສູ່ລະບົບ
 function loadMe(onFail, silent){
   call({ api: 'me', code: S.code, pass: S.pass }).then(function(r){
     S.loading = false;
     if (r.status === 'ok'){
       S.me = r; S.offline = false;
+      if (!ROOM && !S.fxChecked){ S.fxChecked = true; fxCheck(r); }
       save('sCode', S.code); save('sPass', S.pass);
       try { save('sMe', JSON.stringify({ code: S.code, at: Date.now(), me: r })); } catch (e) {}
       render();
@@ -1323,7 +1416,7 @@ function quickLeave(){
     call({ api: 'leaveSubmit', code: S.code, pass: S.pass, type: q.type, from: ymd, to: ymd, reason: label }).then(function(r){
       if (r.status === 'ok'){ S.flash = 'ສົ່ງຄຳຂໍແລ້ວ ລໍຖ້າຄະນະຫ້ອງພິຈາລະນາ'; S.quick = null; loadMe(); return; }
       btn.disabled = false; btn.textContent = 'ສົ່ງຄຳຂໍລາ';
-      err.textContent = ({ overlap: 'ມີຄຳຂໍລາມື້ນີ້ແລ້ວ', toomany: 'ມີຄຳຂໍທີ່ລໍຖ້າຫຼາຍເກີນໄປ', busy: 'ລະບົບຍຸ່ງ ລອງໃໝ່', badlogin: 'ຕ້ອງເຂົ້າສູ່ລະບົບໃໝ່', badrange: 'ວັນທີບໍ່ຖືກຕ້ອງ' })[r.status] || 'ສົ່ງບໍ່ສຳເລັດ ລອງໃໝ່';
+      err.textContent = ({ overlap: 'ມີຄຳຂໍລາທັບຊ້ອນມື້ນີ້ແລ້ວ', toomany: 'ມີຄຳຂໍທີ່ລໍຖ້າຫຼາຍເກີນໄປ', busy: 'ລະບົບຍຸ່ງ ລອງໃໝ່', badlogin: 'ຕ້ອງເຂົ້າສູ່ລະບົບໃໝ່', badrange: 'ວັນທີບໍ່ຖືກຕ້ອງ' })[r.status] || 'ສົ່ງບໍ່ສຳເລັດ ລອງໃໝ່';
     }).catch(function(e){ btn.disabled = false; btn.textContent = 'ສົ່ງຄຳຂໍລາ'; err.textContent = netMessage(e); });
   };
   card.appendChild(err); card.appendChild(btn);
