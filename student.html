@@ -1021,6 +1021,8 @@ function viewHome(){
   else if (S.offline) root.appendChild(h('div', { class: 'info' }, 'ເຊື່ອມຕໍ່ບໍ່ໄດ້ — ກຳລັງສະແດງຂໍ້ມູນທີ່ບັນທຶກໄວ້ ກົດໂຫຼດໃໝ່ເພື່ອອັບເດດ'));
   var ab = annBanners(); if (ab) root.appendChild(ab);
   var hb = hwBanner(); if (hb) root.appendChild(hb);
+  root.appendChild(cardButton());
+  root.appendChild(cardButton());
   root.appendChild(heroCard());
   root.appendChild(quickActions());
   root.appendChild(bentoCards());
@@ -1050,13 +1052,12 @@ function pfRow(ic, bg, title, sub, fn, right){
 }
 function viewProfile(){
   var m = S.me, st = m.stats || {}, root = h('div', null), ini = String(m.name || '?').trim().charAt(0);
-  root.appendChild(h('div', { class: 'hd' }, h('div', null, h('h1', null, 'ໂປຣໄຟລ໌'), h('div', { class: 'subt' }, 'ບັນຊີ · ຕັ້ງຄ່າ · ບັດສະແກນ'))));
+  root.appendChild(h('div', { class: 'hd' }, h('div', null, h('h1', null, 'ໂປຣໄຟລ໌'), h('div', { class: 'subt' }, 'ບັນຊີ · ຕັ້ງຄ່າ'))));
   var pct = st.total ? Math.round(Math.max(0, 100 - (st.absentPct || 0))) : null;
   root.appendChild(h('div', { class: 'card pfhero' },
     h('div', { class: 'pfav' }, ini),
     h('div', { class: 'gr' }, h('b', { style: 'font-size:19px' }, m.name), h('small', null, 'ລະຫັດ ' + m.code + (m.term ? '' : ''))),
     h('div', { class: 'pfpct' }, h('b', null, pct === null ? '—' : pct + '%'), h('small', null, 'ມາຮຽນ'))));
-  root.appendChild(cardButton());
   root.appendChild(h('div', { class: 'sec' }, 'ຮູບລັກສະນະ'));
   var ap = h('div', { class: 'card lst' });
   var thm = h('div', { class: 'thm', style: 'padding:12px 0' }, h('b', { style: 'flex:1;font-size:15px' }, 'ສີແອັບ'));
