@@ -127,6 +127,10 @@
   .status.warn{background:#fff4e0;color:#7a3a0a}.status.warn .sdot{background:#f09a1a}
   .status.bad{background:#fde4e1;color:#9b1c12}.status.bad .sdot{background:#e5584b}
   .status.gray{background:#eceff4;color:#333}.status.gray .sdot{background:#8b94a5}
+  .pfhero{display:flex;align-items:center;gap:14px}
+  .pfav{width:56px;height:56px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .pfpct{text-align:center}.pfpct b{display:block;font-size:22px;color:var(--ac)}.pfpct small{font-size:12px;color:#64748b}
+  nav button{min-width:0}
   .card.lst{padding:4px 14px}
   .li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eef1f7;width:100%;text-align:left}
   .li:last-child{border-bottom:0}
@@ -265,7 +269,8 @@ var NAV = [
   { id: 'home', label: 'ໜ້າຫຼັກ', icon: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>' },
   { id: 'study', label: 'ຮຽນ', icon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>' },
   { id: 'fund', label: 'ເງິນຄັງ', icon: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 14.5h2"/>' },
-  { id: 'leave', label: 'ຂໍລາ', icon: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>' }
+  { id: 'leave', label: 'ຂໍລາ', icon: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>' },
+  { id: 'profile', label: 'ໂປຣໄຟລ໌', icon: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>' }
 ];
 
 var S = { code: '', pass: '', me: null, view: 'home', hist: 'absent', flash: '', form: null };
@@ -791,6 +796,7 @@ function render(){
   else if (S.view === 'study') app.appendChild(viewStudy());
   else if (S.view === 'leave') app.appendChild(viewLeave());
   else if (S.view === 'form') app.appendChild(viewForm());
+  else if (S.view === 'profile') app.appendChild(viewProfile());
   else app.appendChild(viewHome());
 }
 
@@ -872,21 +878,7 @@ function histBox(){
 function pageHead(title, sub){
   var m = S.me, ini = String(m.name || '?').trim().charAt(0);
   var wrap = h('div', { class: 'hd' }, h('div', null, h('h1', null, title), sub ? h('div', { class: 'subt' }, sub) : null),
-    h('button', { type: 'button', class: 'av', 'aria-label': 'ເມນູ', 'aria-expanded': S.menu ? 'true' : 'false', onclick: function(){ S.menu = !S.menu; render(); } }, ini));
-  if (S.menu){
-    wrap.appendChild(h('div', { class: 'scrim', onclick: function(){ S.menu = false; render(); } }));
-    wrap.appendChild(h('div', { class: 'menu', role: 'menu' },
-      h('div', { class: 'mi who' }, m.name, h('small', null, 'ລະຫັດ ' + m.code)),
-      (function(){
-        var r = h('div', { class: 'thm' }, h('span', null, 'ສີ'));
-        THEMES.forEach(function(t){ r.appendChild(h('i', { class: curTheme() === t[0] ? 'on' : '', style: 'background:' + t[1], 'aria-label': t[0], onclick: function(e){ e.stopPropagation(); setTheme(t[0]); render(); } })); });
-        return r;
-      })(),
-      h('button', { type: 'button', class: 'mi', role: 'menuitem', onclick: function(){ setDark(!isDark()); render(); } }, isDark() ? '☀️ ໂໝດສະຫວ່າງ' : '🌙 ໂໝດມືດ'),
-      h('button', { type: 'button', class: 'mi', role: 'menuitem', onclick: function(){ S.menu = false; render(); openChangePass(); } }, '🔑 ປ່ຽນລະຫັດຜ່ານ'),
-      h('button', { type: 'button', class: 'mi', role: 'menuitem', onclick: function(){ S.menu = false; refresh(); } }, '🔄 ໂຫຼດຂໍ້ມູນໃໝ່'),
-      h('button', { type: 'button', class: 'mi', role: 'menuitem', onclick: function(){ S.menu = false; logout(); } }, '⚙️ ອອກຈາກລະບົບ')));
-  }
+    h('button', { type: 'button', class: 'av', 'aria-label': 'ໂປຣໄຟລ໌', onclick: function(){ go('profile'); } }, ini));
   return wrap;
 }
 
@@ -1029,7 +1021,6 @@ function viewHome(){
   else if (S.offline) root.appendChild(h('div', { class: 'info' }, 'ເຊື່ອມຕໍ່ບໍ່ໄດ້ — ກຳລັງສະແດງຂໍ້ມູນທີ່ບັນທຶກໄວ້ ກົດໂຫຼດໃໝ່ເພື່ອອັບເດດ'));
   var ab = annBanners(); if (ab) root.appendChild(ab);
   var hb = hwBanner(); if (hb) root.appendChild(hb);
-  root.appendChild(cardButton());
   root.appendChild(heroCard());
   root.appendChild(quickActions());
   root.appendChild(bentoCards());
@@ -1047,6 +1038,38 @@ function viewHome(){
       h('div', { class: 'pill ' + x.cls }, x.pill)));
   });
   root.appendChild(card);
+  root.appendChild(h('div', { class: 'credit' }, 'ພັດທະນາ ແລະ ອອກແບບໂດຍ', h('br'), 'ສາຂາເສດຖະສາດພັດທະນາ ແລະ ການວາງແຜນ'));
+  return root;
+}
+
+// ---------- ໂປຣໄຟລ໌ ----------
+function pfRow(ic, bg, title, sub, fn, right){
+  return h('button', { type: 'button', class: 'li tap', onclick: fn },
+    h('div', { class: 'ic', style: 'background:' + bg }, ic),
+    h('div', { class: 'gr' }, h('b', null, title), sub ? h('small', null, sub) : null), right || h('span', { class: 'muted' }, '›'));
+}
+function viewProfile(){
+  var m = S.me, st = m.stats || {}, root = h('div', null), ini = String(m.name || '?').trim().charAt(0);
+  root.appendChild(h('div', { class: 'hd' }, h('div', null, h('h1', null, 'ໂປຣໄຟລ໌'), h('div', { class: 'subt' }, 'ບັນຊີ · ຕັ້ງຄ່າ · ບັດສະແກນ'))));
+  var pct = st.total ? Math.round(Math.max(0, 100 - (st.absentPct || 0))) : null;
+  root.appendChild(h('div', { class: 'card pfhero' },
+    h('div', { class: 'pfav' }, ini),
+    h('div', { class: 'gr' }, h('b', { style: 'font-size:19px' }, m.name), h('small', null, 'ລະຫັດ ' + m.code + (m.term ? '' : ''))),
+    h('div', { class: 'pfpct' }, h('b', null, pct === null ? '—' : pct + '%'), h('small', null, 'ມາຮຽນ'))));
+  root.appendChild(cardButton());
+  root.appendChild(h('div', { class: 'sec' }, 'ຮູບລັກສະນະ'));
+  var ap = h('div', { class: 'card lst' });
+  var thm = h('div', { class: 'thm', style: 'padding:12px 0' }, h('b', { style: 'flex:1;font-size:15px' }, 'ສີແອັບ'));
+  THEMES.forEach(function(t){ thm.appendChild(h('i', { class: curTheme() === t[0] ? 'on' : '', style: 'background:' + t[1], role: 'button', 'aria-label': t[0], onclick: function(){ setTheme(t[0]); render(); } })); });
+  ap.appendChild(thm);
+  ap.appendChild(pfRow(isDark() ? '☀️' : '🌙', 'rgba(100,116,139,.15)', isDark() ? 'ໂໝດສະຫວ່າງ' : 'ໂໝດມືດ', 'ປ່ຽນໄດ້ທຸກເວລາ', function(){ setDark(!isDark()); render(); }));
+  root.appendChild(ap);
+  root.appendChild(h('div', { class: 'sec' }, 'ບັນຊີ'));
+  var ac = h('div', { class: 'card lst' });
+  ac.appendChild(pfRow('🔑', 'rgba(37,99,235,.14)', 'ປ່ຽນລະຫັດຜ່ານ', 'ຕັ້ງລະຫັດໃໝ່ຂອງຕົນເອງ', openChangePass));
+  ac.appendChild(pfRow('🔄', 'rgba(5,150,105,.14)', 'ໂຫຼດຂໍ້ມູນໃໝ່', S.offline ? 'ກຳລັງໃຊ້ຂໍ້ມູນທີ່ບັນທຶກໄວ້' : 'ອັບເດດຈາກເຊີບເວີ', function(){ refresh(); }));
+  ac.appendChild(pfRow('🚪', 'rgba(229,88,75,.14)', 'ອອກຈາກລະບົບ', null, logout));
+  root.appendChild(ac);
   root.appendChild(h('div', { class: 'credit' }, 'ພັດທະນາ ແລະ ອອກແບບໂດຍ', h('br'), 'ສາຂາເສດຖະສາດພັດທະນາ ແລະ ການວາງແຜນ'));
   return root;
 }
